@@ -1,0 +1,14 @@
+<section id="modalities" class="foot">
+<div class="head">
+<p class="eyebrow">Multimodal</p>
+<h2>Three inputs, one EvidenceStore, conflicts made explicit</h2>
+</div>
+<div class="row">
+<div class="card rise" style="--i:0"><h3>Form</h3><p class="txt">Date, incident type, damaged zones, declared severity, amount, hedging words.</p><p class="tag">ev-form-incident-date</p></div>
+<div class="card rise" style="--i:1"><h3>Images</h3><p class="txt">SVG overlay: zone and severity. Photos: quality gate, low-confidence colour check.</p><p class="tag">ev-image-damage-left-side</p></div>
+<div class="card rise" style="--i:2"><h3>Documents</h3><p class="txt">PDF or text: amount, date, zone, reference. A scan with no text is low quality.</p><p class="tag">ev-pdf-repair-estimate-amount</p></div>
+</div>
+<div class="card hot rise" style="--i:3;flex:none"><h3>Cross-checks between inputs</h3><p class="txt">Declared zone vs zone on the photo · declared severity vs image severity · declared amount vs estimate · estimate date vs incident date · estimate zone vs incident type.</p></div>
+<div class="footer"><p>VeriClaim · team jnon</p><p>vericlaim/agents/ · vericlaim/audit.py</p></div>
+<aside>The subject asks for at least two input types; we cover three. The value is in the cross-checks: each contradiction becomes a finding that cites the two pieces of evidence it compares. Audio statements are not handled, and we say so in the limits.</aside>
+</section>

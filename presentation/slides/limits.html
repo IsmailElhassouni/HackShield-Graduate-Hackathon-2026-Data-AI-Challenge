@@ -1,0 +1,25 @@
+<section id="limits" class="foot">
+<div class="head">
+<p class="eyebrow">Limits and next steps</p>
+<h2>Known limits, and what comes next</h2>
+</div>
+<div class="split">
+<div class="outcome">
+<div class="card rise" style="--i:0"><h3>Image agent is a heuristic</h3><p class="txt">Probes: an intact red car reads as damaged; a grey dent is missed.</p></div>
+<div class="card rise" style="--i:1"><h3>Extraction gaps</h3><p class="txt">“Amount due: EUR 1,850.00” not read; scanned PDFs have no OCR.</p></div>
+<div class="card rise" style="--i:2"><h3>Self-labelled, synthetic</h3><p class="txt">19 cases; fraud weights are priors; no audio; portal has no login.</p></div>
+</div>
+<div class="stage">
+<h3>Next, in order</h3>
+<ol class="steps">
+<li>Train a damage detector on VehiDE (13,945 photos, Apache 2.0)</li>
+<li>Independent test set, and a labelled fraud set to learn the weights</li>
+<li>OCR for scanned estimates</li>
+<li>Embedding search over real policy wordings</li>
+<li>Portal login, database, overrides fed back to evaluation</li>
+</ol>
+</div>
+</div>
+<div class="footer"><p>VeriClaim · team jnon</p><p>results/failure-modes.json · README Limitations</p></div>
+<aside>These failures were found by probes outside the synthetic style and are in results/failure-modes.json. None appears in the 19 evaluated cases, which is why the case scores are perfect. The main next step is a trained detector on VehiDE, measured on an undamaged control set.</aside>
+</section>

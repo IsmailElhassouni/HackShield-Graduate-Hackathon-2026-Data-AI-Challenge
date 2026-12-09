@@ -1,0 +1,20 @@
+<section id="metrics" class="foot tight">
+<div class="head">
+<p class="eyebrow">Evaluation</p>
+<h2>Held-out split: 15 perturbed cases</h2>
+</div>
+<table class="dense">
+<tr><th style="width:56%">Metric (2026-12-09)</th><th style="width:22%;text-align:right">Dev · 4 cases</th><th style="width:22%;text-align:right">Held-out · 15 cases</th></tr>
+<tr><td>Decision accuracy</td><td style="text-align:right">100%</td><td style="text-align:right">100%</td></tr>
+<tr><td>Route accuracy (automatic / human / fraud)</td><td style="text-align:right">100%</td><td style="text-align:right">100%</td></tr>
+<tr><td>Required contract clauses cited</td><td style="text-align:right">100%</td><td style="text-align:right">100%</td></tr>
+<tr><td>Decisions with an invalid citation</td><td style="text-align:right">0</td><td style="text-align:right">0</td></tr>
+<tr><td>Citations that support the decision</td><td style="text-align:right">100%</td><td style="text-align:right">100%</td></tr>
+<tr><td>Sent to human or fraud review</td><td style="text-align:right">50%</td><td style="text-align:right">60%</td></tr>
+<tr><td>Latency per claim, mean / p95</td><td style="text-align:right">3.6 / 4.4 ms</td><td style="text-align:right">5.4 / 21.3 ms</td></tr>
+<tr><td>Cost per claim (no paid API on the decision path)</td><td style="text-align:right">0</td><td style="text-align:right">0</td></tr>
+</table>
+<div class="note"><p><b>Read with care:</b> all cases are synthetic and the held-out labels were written by our team. 100% is an upper bound, not real-world accuracy.</p></div>
+<div class="footer"><p>VeriClaim · team jnon</p><p>python -m vericlaim evaluate · results/metrics.json</p></div>
+<aside>Latency was measured on one Linux machine with Python 3.13, 20 runs per claim, wall-clock. Fraud-review precision and recall on held-out: 3 of 3 found, no false alarm, but on only 3 positive cases. Field extraction on the sample claim: 100% exact match. Say the caveat before the jury does.</aside>
+</section>

@@ -1,0 +1,19 @@
+<section id="cases" class="foot">
+<div class="head">
+<p class="eyebrow">Required test cases</p>
+<h2>The four reference cases, as the evaluator guide expects</h2>
+</div>
+<table>
+<tr><th style="width:17%">Case</th><th style="width:30%">Scenario</th><th style="width:30%">Outcome obtained</th><th style="width:10%;text-align:right">Fraud</th><th style="width:13%">Clauses</th></tr>
+<tr><td>CLM-SYN-001</td><td>Collision, complete file</td><td>Covered, automatic</td><td style="text-align:right">0.00</td><td>C-01, C-05</td></tr>
+<tr><td>CLM-SYN-002</td><td>Repair estimate missing</td><td>Human review</td><td style="text-align:right">unknown</td><td>C-03</td></tr>
+<tr><td>CLM-SYN-003</td><td>Dates and amount contradict</td><td>Fraud review, high risk</td><td style="text-align:right">0.84</td><td>C-01, C-04</td></tr>
+<tr><td>CLM-SYN-004</td><td>Engine failure, excluded</td><td>Not covered, automatic</td><td style="text-align:right">0.15</td><td>C-02</td></tr>
+</table>
+<div class="row">
+<div class="card rise" style="--i:0"><p class="num">1,550 EUR</p><p class="lbl">CLM-SYN-001: 1,850 EUR estimate − 300 EUR deductible (C-05)</p></div>
+<div class="card hot rise" style="--i:1"><p class="num">4 / 4</p><p class="lbl">decision, route, risk band and required clauses all match</p></div>
+</div>
+<div class="footer"><p>VeriClaim · team jnon</p><p>data/synthetic-dataset · python -m vericlaim run</p></div>
+<aside>All four match the expected decision, route, fraud band and clauses. In case 003 the system flags the estimate dated before the incident and the inflated amount, and routes to fraud review without accusing anyone. In case 004 the estimate covers the left side while the claim is about the engine: that is flagged as a weak cue, and the decline rests on the exclusion clause C-02.</aside>
+</section>

@@ -1,0 +1,27 @@
+<section id="portal" class="foot">
+<div class="head">
+<p class="eyebrow">Human in the loop · live demo</p>
+<h2>A portal for the human reviewer</h2>
+</div>
+<div class="split">
+<div class="outcome">
+<div class="card rise" style="--i:0;flex:none"><h3>Queue</h3><p class="txt">12 of 20 claims routed to a person; fraud review first.</p></div>
+<div class="card rise" style="--i:1;flex:none"><h3>Claim page</h3><p class="txt">Decision, citations linked to evidence, fraud signals, letter, stage trace.</p></div>
+<div class="card hot rise" style="--i:2;flex:none"><h3>Reviewer decision</h3><p class="txt">Justification required; logged next to the machine decision, never over it.</p></div>
+</div>
+<div class="stage">
+<h3>Demo, about 3 minutes</h3>
+<ol class="steps">
+<li>CLM-SYN-001: the incoming file</li>
+<li>Specialist outputs and evidence ids</li>
+<li>Decision, citations, fraud score</li>
+<li>CLM-SYN-003 in the queue: fraud review</li>
+<li>Record a reviewer decision</li>
+<li>A degraded case: corrupt photo</li>
+</ol>
+<p class="cmd">python -m vericlaim portal</p>
+</div>
+</div>
+<div class="footer"><p>VeriClaim · team jnon</p><p>vericlaim/portal.py · FastAPI</p></div>
+<aside>Start the portal before the talk: source .venv/bin/activate, then python -m vericlaim portal, and open http://127.0.0.1:8000. Have the page for CLM-SYN-003 open in a second tab. For the degraded case use CLM-H-004 (corrupt photo). Prototype limit: no login, the reviewer name is free text.</aside>
+</section>

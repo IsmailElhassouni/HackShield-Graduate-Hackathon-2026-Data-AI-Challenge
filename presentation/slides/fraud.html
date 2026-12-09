@@ -1,0 +1,27 @@
+<section id="fraud" class="foot">
+<div class="head">
+<p class="eyebrow">Fraud risk</p>
+<h2>An explainable score, never an accusation</h2>
+</div>
+<div class="split">
+<div class="stage">
+<p class="formula">score = 1 − Π (1 − wᵢ)</p>
+<table>
+<tr><th style="width:70%">Signal (each cites its evidence)</th><th style="text-align:right">Weight</th></tr>
+<tr><td>Estimate dated before the incident</td><td style="text-align:right">0.55</td></tr>
+<tr><td>Declared amount &gt; 1.5 × estimate</td><td style="text-align:right">0.45</td></tr>
+<tr><td>Declared before the incident date</td><td style="text-align:right">0.40</td></tr>
+<tr><td>Declared zone ≠ zone on the photo</td><td style="text-align:right">0.35</td></tr>
+<tr><td>Severity declared ≠ severity seen</td><td style="text-align:right">0.25</td></tr>
+</table>
+<p class="small">Plus weaker cues (0.05–0.15). Bands: low &lt; 0.25 ≤ medium &lt; 0.50 ≤ high.</p>
+</div>
+<div class="outcome">
+<div class="card rise" style="--i:0"><h3>Missing ≠ suspicious</h3><p class="txt">Missing evidence gives band “unknown” and a human review (C-03), not a signal.</p></div>
+<div class="card hot rise" style="--i:1"><h3>Contradiction → fraud review</h3><p class="txt">A material contradiction (C-04) goes to fraud review, whatever the score.</p></div>
+<div class="card rise" style="--i:2"><h3>Weights are priors</h3><p class="txt">Weights ×0.6 to ×1.4: routes stay 100% correct, risk bands 84–100%.</p></div>
+</div>
+</div>
+<div class="footer"><p>VeriClaim · team jnon</p><p>vericlaim/audit.py · results/metrics.json</p></div>
+<aside>No labelled fraud data comes with the kit, so the weights are hand-set priors and we test how sensitive the routes are to them. The noisy-OR keeps the score between 0 and 1 and lets every signal be read on its own. The letter never says fraud: it says the file needs a closer look.</aside>
+</section>
