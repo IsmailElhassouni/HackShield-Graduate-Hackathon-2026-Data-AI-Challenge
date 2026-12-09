@@ -59,6 +59,8 @@ def validate_decision(decision: ClaimDecision, store: EvidenceStore) -> list[str
         errors.append("a claim sent to review cannot already be marked covered")
     if not decision.citations:
         errors.append("decision has no citation")
+    from .support import support_errors  # local import: support.py is a sibling check
+    errors += support_errors(decision, store)
     return errors
 
 

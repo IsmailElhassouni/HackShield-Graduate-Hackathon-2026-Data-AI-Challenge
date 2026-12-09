@@ -96,13 +96,11 @@ def main() -> None:
           P("Explainable and traceable automobile claim triage", ParagraphStyle("st", parent=BODY, alignment=TA_CENTER, fontSize=12)),
           Spacer(1, 4), P(f"HackShield Graduate Hackathon E2 · Data &amp; AI challenge · report generated {date.today().isoformat()}",
                           ParagraphStyle("st2", parent=SMALL, alignment=TA_CENTER)), Spacer(1, 1 * cm)]
-    s.append(table([["Team name (as registered)", "TODO: team name"],
-                    ["Branch", "TODO: BRANCH_&lt;squad name&gt;"],
-                    ["Repository (fork)", "TODO: fork URL"],
-                    ["Member 1", "TODO: full name · TODO: email"],
-                    ["Member 2", "TODO: full name · TODO: email"],
-                    ["Member 3", "TODO: full name · TODO: email"],
-                    ["Member 4", "TODO: full name · TODO: email"]], [5 * cm, 11 * cm], header=False, font=9))
+    s.append(table([["Team name (as registered)", "jnon"],
+                    ["Branch", "jnon"],
+                    ["Repository (fork)", "github.com/IsmailElhassouni/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge"],
+                    ["Member 1", "Mahfoud El Mehdi · mehdimahfoud321@gmail.com"],
+                    ["Member 2", "Ismail Elhassouni · ismailelhassouni999@gmail.com"]], [5 * cm, 11 * cm], header=False, font=9))
     s += [Spacer(1, 0.8 * cm), P("<b>Summary.</b> VeriClaim takes an automobile claim file and produces a decision: covered, "
           "not covered, or sent to a human or fraud reviewer. It comes with an explainable fraud-risk score and a citation for "
           "every claim in the decision. Three kinds of input are analysed: the claim form, damage images and repair-estimate "
@@ -191,16 +189,20 @@ def main() -> None:
                  ["Image analysis", "SVG geometry parsing (xml.etree, path bounding boxes, HSV colour test); Pillow for raster quality gate and colour heuristic"],
                  ["Contract retrieval", "BM25 (k1 = 1.4, b = 0.75), implemented in-house over clause title + text, with a peril gate based on the clause title"],
                  ["Fraud score", "Noisy-OR aggregation of hand-weighted, explainable signals; bands 0.25 / 0.50; C-04 material-contradiction rule"],
-                 ["Decision", "Ordered rule engine (blind arbiter) + citation validator with safe fallback"],
+                 ["Claim-type classification", "Deterministic FR/EN keyword evidence per domain (auto, home, liability, health); declared domain field wins; non-auto or ambiguous goes to a human"],
+                 ["Decision", "Ordered rule engine (blind arbiter) + citation validator (existence and support) + one regeneration, then safe fallback"],
                  ["Optional LLM", "Claude Opus 5.5 (claude-opus-5-5) via the official anthropic SDK, low effort, server-side refusal fallback; letter wording only, output validated"],
-                 ["Tests, reports", "pytest (19 tests), static HTML dashboard, ReportLab (this PDF)"]],
+                 ["Orchestration", "Deterministic code; optional thread pool for the four specialists, merged in a fixed order (identical outputs, tested)"],
+                 ["Review portal", "FastAPI + Uvicorn: review queue, claim page with resolved citations, reviewer decision with mandatory justification, append-only log"],
+                 ["Tests, reports", "pytest (41 tests), static HTML dashboard, ReportLab (this PDF)"]],
                 [4 * cm, 12 * cm])]
 
     # ------------------------------------------------------------ 5 modifications
     s += [P("5. Modifications to the starter project", H1),
           table([["Added / changed", "Content"],
-                 ["vericlaim/ (new package)", "intake, agents (form, image, document, policy), contract_rag, audit, arbiter, validator, orchestrator, letter, llm, evaluate, report_html, CLI"],
-                 ["tests/test_pipeline.py", "19 tests: 4 cases, deductible, no accusation, citation existence, schema, blind arbiter, invented-citation rejection, arbiter crash, missing file, out-of-period date, unreadable image, missing description, agent crash, retrieval gates, fraud score, LLM letter validation"],
+                 ["vericlaim/ (new package)", "intake, classify, agents (form, image, document, policy), contract_rag, audit, arbiter, validator, support, orchestrator, letter, llm, evaluate, report_html, portal, CLI"],
+                 ["tests/test_pipeline.py", "19 tests: 4 cases, deductible, no accusation, citation existence, schema, blind arbiter, invented-citation rejection, arbiter crash, missing file, out-of-period date, unreadable image, missing description, agent crash, retrieval gates, fraud score, LLM letter validation, parallel = sequential on all 19 cases, parallel overlap of waiting agents, regeneration of an invalid output, citation support (wrong amount, irrelevant citation, fraud review without signal evidence), claim-type classification (home, health, declared domain, ambiguous), instructions injected in an estimate"],
+                 ["tests/test_portal.py", "8 tests: review queue content, every citation resolved on every claim page, review logged with override flag, 4 invalid reviews refused and not logged, unknown claim"],
                  ["data/holdout/", "15 held-out synthetic claims, policies, labels and files (SVG, PNG, PDF, corrupt / unsupported files)"],
                  ["scripts/", "build_holdout.py, eval_vehide.py, probe_failure_modes.py, build_report.py"],
                  ["results/", "metrics.json, example-decision.json, dashboard.html, traces/ (full EvidenceStore + stage trace per claim), failure-modes.json"],
@@ -219,8 +221,8 @@ def main() -> None:
             "4. <b>Perturbation tests</b> in pytest (missing file, modified date, unreadable image, invented citation, agent crash). "
             "5. <b>Weight sensitivity</b>: all fraud weights scaled ×0.6 to ×1.4. "
             "6. <b>Failure-mode probes</b> on inputs outside the synthetic style. "
-            f"7. <b>Latency</b>: each claim run {dm['latency_ms']['runs'] // max(1, dm['n_claims'])} times on one Windows 11 laptop, "
-            "timed inside the pipeline."),
+            f"7. <b>Latency</b>: each claim run {dm['latency_ms']['runs'] // max(1, dm['n_claims'])} times on one Linux machine (Python 3.13), "
+            "wall-clock time of the whole pipeline, specialists run sequentially (the default)."),
           P("A case counts as fully correct when the decision, the route, the required clause citations and (where labelled) the "
             "eligible amount all match. The fraud band is scored separately.", SMALL)]
 
@@ -237,7 +239,10 @@ def main() -> None:
                  mrow("Contract retrieval recall (required clauses retrieved)", "contract_retrieval_recall"),
                  mrow("Human + fraud review rate", "human_review_rate"),
                  ["Decisions citing a non-existent evidence or clause", str(dm["decisions_with_invalid_citation"]), str(hm["decisions_with_invalid_citation"])],
-                 ["Rejected / regenerated outputs", str(dm["rejected_outputs"]), str(hm["rejected_outputs"])],
+                 mrow("Citations that support the decision (rule-based check, vericlaim/support.py)", "citation_support_rate"),
+                 ["Rejected / regenerated arbiter outputs", f"{dm['rejected_outputs']} / {dm['regenerated_outputs']}",
+                  f"{hm['rejected_outputs']} / {hm['regenerated_outputs']}"],
+                 ["EvidenceStore schema errors", str(dm["schema_errors"]), str(hm["schema_errors"])],
                  ["Latency per claim, mean / p95 (ms)", f"{dm['latency_ms']['mean']:.1f} / {dm['latency_ms']['p95']:.1f}",
                   f"{hm['latency_ms']['mean']:.1f} / {hm['latency_ms']['p95']:.1f}"]],
                 [9 * cm, 3.5 * cm, 3.5 * cm]),
@@ -344,7 +349,7 @@ def main() -> None:
                  ["2", "Independent test set labelled by someone outside the team, plus a fraud dataset with labels (e.g. the public Kaggle vehicle-claim fraud set) to learn the weights", "Credible accuracy and fraud metrics"],
                  ["3", "OCR for scanned estimates and a layout-aware extractor (or a validated LLM extractor writing to the same schema)", "Fewer human reviews for unreadable documents"],
                  ["4", "Clause model for real policy wordings (sections, sub-limits, exclusions lists) with embedding retrieval alongside BM25", "Generalises beyond the 5-clause contract"],
-                 ["5", "Review portal on top of the traces (handler sees evidence, signals and letter, then confirms or overrides); persist decisions", "Human-in-the-loop operation and feedback data"]],
+                 ["5", "Review portal: add authentication and roles, persist reviews in a database, and feed overrides back into the evaluation set (the portal itself is built: python -m vericlaim portal)", "Accountable human-in-the-loop operation and feedback data"]],
                 [1.6 * cm, 9 * cm, 5.4 * cm])]
 
     OUT.parent.mkdir(exist_ok=True)
@@ -356,7 +361,7 @@ def main() -> None:
         canvas.drawRightString(A4[0] - 2 * cm, 1.2 * cm, f"page {doc.page}")
 
     SimpleDocTemplate(str(OUT), pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm, topMargin=1.8 * cm,
-                      bottomMargin=1.8 * cm, title="VeriClaim report", author="TODO team name").build(
+                      bottomMargin=1.8 * cm, title="VeriClaim report", author="Team jnon").build(
         s, onFirstPage=footer, onLaterPages=footer)
     print(f"Wrote {OUT}")
 

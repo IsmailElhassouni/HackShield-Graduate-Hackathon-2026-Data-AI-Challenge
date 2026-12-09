@@ -3,6 +3,7 @@
   python -m vericlaim run --dataset data/synthetic-dataset [--claim CLM-SYN-001]
   python -m vericlaim run --claim-file data/sample-claim/claim.json
   python -m vericlaim evaluate            # dev + holdout splits, writes results/
+  python -m vericlaim portal              # human review portal on http://127.0.0.1:8000
 """
 
 from __future__ import annotations
@@ -35,11 +36,11 @@ def _print_result(res) -> None:
         print(f"  issue  : {i}")
     for r in res.rejected_outputs:
         print(f"  REJECTED {r['stage']}: {r['errors']}")
-    print("stages   : " + " | ".join(f"{s.stage}:{s.status}" for s in res.stages) + f"  ({res.total_ms} ms)")
+    print("stages   : " + " | ".join(f"{s.stage}:{s.status}" for s in res.stages) + f"  ({res.wall_ms} ms wall, {res.total_ms} ms summed over stages)")
 
 
 def cmd_run(args) -> int:
-    orc = Orchestrator(Path(args.contract), use_llm=args.llm)
+    orc = Orchestrator(Path(args.contract), use_llm=args.llm, parallel=args.parallel)
     claims = [load_single_claim(Path(args.claim_file), Path(args.policies) if args.policies else None)] \
         if args.claim_file else load_dataset(Path(args.dataset))
     if args.claim:
@@ -94,6 +95,13 @@ def cmd_evaluate(args) -> int:
     return 0
 
 
+def cmd_portal(args) -> int:
+    from .portal import serve
+    print(f"Processing claims, then serving the review portal on http://{args.host}:{args.port}")
+    serve(args.host, args.port)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="vericlaim")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -106,12 +114,17 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--out", default=str(RESULTS / "runs"))
     r.add_argument("--letter", action="store_true", help="print the draft letter")
     r.add_argument("--llm", action="store_true", default=None, help="let Claude reword letters (needs credentials)")
+    r.add_argument("--parallel", action="store_true", help="run the four specialist agents in a thread pool")
     r.set_defaults(func=cmd_run)
     e = sub.add_parser("evaluate", help="run dev + holdout splits and write results/")
     e.add_argument("--contract", default=str(CONTRACT))
     e.add_argument("--repeats", type=int, default=20, help="runs per claim for latency statistics")
     e.add_argument("--llm", action="store_true", default=False)
     e.set_defaults(func=cmd_evaluate)
+    w = sub.add_parser("portal", help="serve the human review portal (FastAPI)")
+    w.add_argument("--host", default="127.0.0.1")
+    w.add_argument("--port", type=int, default=8000)
+    w.set_defaults(func=cmd_portal)
     args = p.parse_args(argv)
     return args.func(args)
 

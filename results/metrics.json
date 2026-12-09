@@ -15,6 +15,11 @@
       "citation_existence_rate": 1.0,
       "contract_retrieval_recall": 1.0,
       "rejected_outputs": 0,
+      "regenerated_outputs": 0,
+      "schema_errors": 0,
+      "citation_support_rate": 1.0,
+      "unsupported_citations": {},
+      "decisions_missing_required_support": {},
       "route_confusion_matrix": {
         "automatic": {
           "automatic": 2,
@@ -69,13 +74,14 @@
         "high": 0.5
       },
       "latency_ms": {
-        "mean": 2.292,
-        "p95": 3.19,
-        "max": 7.6,
+        "mean": 3.602,
+        "p95": 4.356,
+        "max": 15.653,
         "runs": 80
       },
       "stage_failure_rate": {
         "intake": 0.0,
+        "classification": 0.0,
         "form_agent": 0.0,
         "image_agent": 0.0,
         "document_agent": 0.0,
@@ -126,6 +132,13 @@
           "C-05"
         ],
         "citation_errors": [],
+        "support": {
+          "outcome": "covered",
+          "citations": 8,
+          "supporting": 8,
+          "unsupported": [],
+          "missing": []
+        },
         "decision_ok": true,
         "route_ok": true,
         "risk_ok": true,
@@ -134,8 +147,9 @@
         "retrieval_recall": 1.0,
         "error_states": [],
         "rejected_outputs": 0,
+        "regenerated": false,
         "explanation": "Collision covered under clause C-01. The eligible amount is the repair estimate of 1850 EUR minus the 300 EUR deductible (clause C-05): 1550 EUR.",
-        "latency_ms_mean": 2.818,
+        "latency_ms_mean": 4.405,
         "llm_usage": {}
       },
       {
@@ -168,6 +182,13 @@
           "ev-image-damage-front-bumper"
         ],
         "citation_errors": [],
+        "support": {
+          "outcome": "human_review",
+          "citations": 3,
+          "supporting": 3,
+          "unsupported": [],
+          "missing": []
+        },
         "decision_ok": true,
         "route_ok": true,
         "risk_ok": true,
@@ -178,8 +199,9 @@
           "needs_human_review"
         ],
         "rejected_outputs": 0,
+        "regenerated": false,
         "explanation": "Required evidence is missing or unusable. Missing evidence does not indicate fraud; a handler must obtain it before a decision.",
-        "latency_ms_mean": 1.677,
+        "latency_ms_mean": 2.903,
         "llm_usage": {}
       },
       {
@@ -219,6 +241,13 @@
           "ev-image-damage-left-side"
         ],
         "citation_errors": [],
+        "support": {
+          "outcome": "fraud_review",
+          "citations": 8,
+          "supporting": 8,
+          "unsupported": [],
+          "missing": []
+        },
         "decision_ok": true,
         "route_ok": true,
         "risk_ok": true,
@@ -229,8 +258,9 @@
           "needs_human_review"
         ],
         "rejected_outputs": 0,
+        "regenerated": false,
         "explanation": "Contradictions between the declaration and the evidence (estimate_predates_incident, amount_inflated_major, severity_mismatch) require a fraud review. These are risk indicators, not proof of fraud; no conclusion is drawn on coverage until the review is complete.",
-        "latency_ms_mean": 2.703,
+        "latency_ms_mean": 3.977,
         "llm_usage": {}
       },
       {
@@ -263,6 +293,13 @@
           "C-02"
         ],
         "citation_errors": [],
+        "support": {
+          "outcome": "not_covered",
+          "citations": 3,
+          "supporting": 3,
+          "unsupported": [],
+          "missing": []
+        },
         "decision_ok": true,
         "route_ok": true,
         "risk_ok": true,
@@ -271,8 +308,9 @@
         "retrieval_recall": 1.0,
         "error_states": [],
         "rejected_outputs": 0,
+        "regenerated": false,
         "explanation": "The declared event (mechanical_failure) is excluded by clause C-02. Policy cover: third_party_liability.",
-        "latency_ms_mean": 1.972,
+        "latency_ms_mean": 3.12,
         "llm_usage": {}
       }
     ]
@@ -293,6 +331,11 @@
       "citation_existence_rate": 1.0,
       "contract_retrieval_recall": 1.0,
       "rejected_outputs": 0,
+      "regenerated_outputs": 0,
+      "schema_errors": 0,
+      "citation_support_rate": 1.0,
+      "unsupported_citations": {},
+      "decisions_missing_required_support": {},
       "route_confusion_matrix": {
         "automatic": {
           "automatic": 6,
@@ -358,13 +401,14 @@
         "high": 0.5
       },
       "latency_ms": {
-        "mean": 3.496,
-        "p95": 12.77,
-        "max": 145.97,
+        "mean": 5.41,
+        "p95": 21.313,
+        "max": 94.637,
         "runs": 300
       },
       "stage_failure_rate": {
         "intake": 0.2,
+        "classification": 0.0,
         "form_agent": 0.0,
         "image_agent": 0.071,
         "document_agent": 0.071,
@@ -415,6 +459,13 @@
           "C-05"
         ],
         "citation_errors": [],
+        "support": {
+          "outcome": "covered",
+          "citations": 8,
+          "supporting": 8,
+          "unsupported": [],
+          "missing": []
+        },
         "decision_ok": true,
         "route_ok": true,
         "risk_ok": true,
@@ -423,8 +474,9 @@
         "retrieval_recall": 1.0,
         "error_states": [],
         "rejected_outputs": 0,
+        "regenerated": false,
         "explanation": "Collision covered under clause C-01. The eligible amount is the repair estimate of 2400 EUR minus the 400 EUR deductible (clause C-05): 2000 EUR.",
-        "latency_ms_mean": 2.352,
+        "latency_ms_mean": 3.572,
         "llm_usage": {}
       },
       {
@@ -464,6 +516,13 @@
           "C-05"
         ],
         "citation_errors": [],
+        "support": {
+          "outcome": "covered",
+          "citations": 8,
+          "supporting": 8,
+          "unsupported": [],
+          "missing": []
+        },
         "decision_ok": true,
         "route_ok": true,
         "risk_ok": true,
@@ -472,8 +531,9 @@
         "retrieval_recall": 1.0,
         "error_states": [],
         "rejected_outputs": 0,
+        "regenerated": false,
         "explanation": "Collision covered under clause C-01. The eligible amount is the repair estimate of 1320.5 EUR minus the 400 EUR deductible (clause C-05): 920.5 EUR.",
-        "latency_ms_mean": 19.872,
+        "latency_ms_mean": 25.172,
         "llm_usage": {}
       },
       {
@@ -506,6 +566,13 @@
           "C-01"
         ],
         "citation_errors": [],
+        "support": {
+          "outcome": "not_covered",
+          "citations": 3,
+          "supporting": 3,
+          "unsupported": [],
+          "missing": []
+        },
         "decision_ok": true,
         "route_ok": true,
         "risk_ok": true,
@@ -514,8 +581,9 @@
         "retrieval_recall": 1.0,
         "error_states": [],
         "rejected_outputs": 0,
+        "regenerated": false,
         "explanation": "The incident occurred outside the policy's effective period; clause C-01 requires the incident to occur between the effective dates.",
-        "latency_ms_mean": 2.34,
+        "latency_ms_mean": 3.563,
         "llm_usage": {}
       },
       {
@@ -548,6 +616,13 @@
           "ev-image-photo-corrupt-unusable"
         ],
         "citation_errors": [],
+        "support": {
+          "outcome": "human_review",
+          "citations": 3,
+          "supporting": 3,
+          "unsupported": [],
+          "missing": []
+        },
         "decision_ok": true,
         "route_ok": true,
         "risk_ok": true,
@@ -559,8 +634,9 @@
           "needs_human_review"
         ],
         "rejected_outputs": 0,
+        "regenerated": false,
         "explanation": "Required evidence is missing or unusable. Missing evidence does not indicate fraud; a handler must obtain it before a decision.",
-        "latency_ms_mean": 4.475,
+        "latency_ms_mean": 5.478,
         "llm_usage": {}
       },
       {
@@ -593,6 +669,13 @@
           "ev-image-damage-rear"
         ],
         "citation_errors": [],
+        "support": {
+          "outcome": "human_review",
+          "citations": 3,
+          "supporting": 3,
+          "unsupported": [],
+          "missing": []
+        },
         "decision_ok": true,
         "route_ok": true,
         "risk_ok": true,
@@ -603,8 +686,9 @@
           "needs_human_review"
         ],
         "rejected_outputs": 0,
+        "regenerated": false,
         "explanation": "Required evidence is missing or unusable. Missing evidence does not indicate fraud; a handler must obtain it before a decision.",
-        "latency_ms_mean": 2.352,
+        "latency_ms_mean": 4.27,
         "llm_usage": {}
       },
       {
@@ -628,6 +712,13 @@
           "ev-form-intake-validation"
         ],
         "citation_errors": [],
+        "support": {
+          "outcome": "human_review",
+          "citations": 1,
+          "supporting": 1,
+          "unsupported": [],
+          "missing": []
+        },
         "decision_ok": true,
         "route_ok": true,
         "risk_ok": true,
@@ -639,8 +730,9 @@
           "needs_human_review"
         ],
         "rejected_outputs": 0,
+        "regenerated": false,
         "explanation": "The claim file is incomplete or invalid; it is sent to a handler. Missing incident date.",
-        "latency_ms_mean": 0.412,
+        "latency_ms_mean": 0.781,
         "llm_usage": {}
       },
       {
@@ -667,6 +759,13 @@
           "ev-form-intake-validation"
         ],
         "citation_errors": [],
+        "support": {
+          "outcome": "human_review",
+          "citations": 1,
+          "supporting": 1,
+          "unsupported": [],
+          "missing": []
+        },
         "decision_ok": true,
         "route_ok": true,
         "risk_ok": true,
@@ -678,8 +777,9 @@
           "needs_human_review"
         ],
         "rejected_outputs": 0,
+        "regenerated": false,
         "explanation": "The policy referenced by the claim was not found; coverage cannot be assessed.",
-        "latency_ms_mean": 2.041,
+        "latency_ms_mean": 3.858,
         "llm_usage": {}
       },
       {
@@ -715,6 +815,13 @@
           "ev-image-damage-left-side"
         ],
         "citation_errors": [],
+        "support": {
+          "outcome": "fraud_review",
+          "citations": 4,
+          "supporting": 4,
+          "unsupported": [],
+          "missing": []
+        },
         "decision_ok": true,
         "route_ok": true,
         "risk_ok": true,
@@ -725,8 +832,9 @@
           "needs_human_review"
         ],
         "rejected_outputs": 0,
+        "regenerated": false,
         "explanation": "Contradictions between the declaration and the evidence (zone_contradiction_image) require a fraud review. These are risk indicators, not proof of fraud; no conclusion is drawn on coverage until the review is complete.",
-        "latency_ms_mean": 2.434,
+        "latency_ms_mean": 4.422,
         "llm_usage": {}
       },
       {
@@ -752,6 +860,13 @@
           "ev-policy-coverage"
         ],
         "citation_errors": [],
+        "support": {
+          "outcome": "human_review",
+          "citations": 1,
+          "supporting": 1,
+          "unsupported": [],
+          "missing": []
+        },
         "decision_ok": true,
         "route_ok": true,
         "risk_ok": true,
@@ -762,8 +877,9 @@
           "needs_human_review"
         ],
         "rejected_outputs": 0,
+        "regenerated": false,
         "explanation": "The policy lists 'glass', but no contract clause defining this cover was found.",
-        "latency_ms_mean": 1.673,
+        "latency_ms_mean": 3.478,
         "llm_usage": {}
       },
       {
@@ -796,6 +912,13 @@
           "C-01"
         ],
         "citation_errors": [],
+        "support": {
+          "outcome": "not_covered",
+          "citations": 3,
+          "supporting": 3,
+          "unsupported": [],
+          "missing": []
+        },
         "decision_ok": true,
         "route_ok": true,
         "risk_ok": true,
@@ -804,8 +927,9 @@
         "retrieval_recall": 1.0,
         "error_states": [],
         "rejected_outputs": 0,
+        "regenerated": false,
         "explanation": "A collision claim requires the 'collision_damage' cover defined in clause C-01; this policy only includes: third_party_liability.",
-        "latency_ms_mean": 2.211,
+        "latency_ms_mean": 4.174,
         "llm_usage": {}
       },
       {
@@ -839,6 +963,13 @@
           "ev-image-damage-left-side"
         ],
         "citation_errors": [],
+        "support": {
+          "outcome": "human_review",
+          "citations": 4,
+          "supporting": 4,
+          "unsupported": [],
+          "missing": []
+        },
         "decision_ok": true,
         "route_ok": true,
         "risk_ok": true,
@@ -850,8 +981,9 @@
           "needs_human_review"
         ],
         "rejected_outputs": 0,
+        "regenerated": false,
         "explanation": "Required evidence is missing or unusable. Missing evidence does not indicate fraud; a handler must obtain it before a decision.",
-        "latency_ms_mean": 2.824,
+        "latency_ms_mean": 4.942,
         "llm_usage": {}
       },
       {
@@ -891,6 +1023,13 @@
           "C-05"
         ],
         "citation_errors": [],
+        "support": {
+          "outcome": "covered",
+          "citations": 8,
+          "supporting": 8,
+          "unsupported": [],
+          "missing": []
+        },
         "decision_ok": true,
         "route_ok": true,
         "risk_ok": true,
@@ -899,8 +1038,9 @@
         "retrieval_recall": 1.0,
         "error_states": [],
         "rejected_outputs": 0,
+        "regenerated": false,
         "explanation": "Collision covered under clause C-01. The eligible amount is the repair estimate of 2400 EUR minus the 400 EUR deductible (clause C-05): 2000 EUR.",
-        "latency_ms_mean": 2.288,
+        "latency_ms_mean": 4.345,
         "llm_usage": {}
       },
       {
@@ -940,6 +1080,13 @@
           "C-05"
         ],
         "citation_errors": [],
+        "support": {
+          "outcome": "covered",
+          "citations": 8,
+          "supporting": 8,
+          "unsupported": [],
+          "missing": []
+        },
         "decision_ok": true,
         "route_ok": true,
         "risk_ok": true,
@@ -948,8 +1095,9 @@
         "retrieval_recall": 1.0,
         "error_states": [],
         "rejected_outputs": 0,
+        "regenerated": false,
         "explanation": "Collision covered under clause C-01. The eligible amount is the repair estimate of 2400 EUR minus the 400 EUR deductible (clause C-05): 2000 EUR.",
-        "latency_ms_mean": 2.334,
+        "latency_ms_mean": 4.386,
         "llm_usage": {}
       },
       {
@@ -985,6 +1133,13 @@
           "ev-form-incident-date"
         ],
         "citation_errors": [],
+        "support": {
+          "outcome": "fraud_review",
+          "citations": 4,
+          "supporting": 4,
+          "unsupported": [],
+          "missing": []
+        },
         "decision_ok": true,
         "route_ok": true,
         "risk_ok": true,
@@ -995,8 +1150,9 @@
           "needs_human_review"
         ],
         "rejected_outputs": 0,
+        "regenerated": false,
         "explanation": "Contradictions between the declaration and the evidence (estimate_predates_incident) require a fraud review. These are risk indicators, not proof of fraud; no conclusion is drawn on coverage until the review is complete.",
-        "latency_ms_mean": 2.309,
+        "latency_ms_mean": 4.319,
         "llm_usage": {}
       },
       {
@@ -1032,6 +1188,13 @@
           "ev-form-incident-date"
         ],
         "citation_errors": [],
+        "support": {
+          "outcome": "fraud_review",
+          "citations": 4,
+          "supporting": 4,
+          "unsupported": [],
+          "missing": []
+        },
         "decision_ok": true,
         "route_ok": true,
         "risk_ok": true,
@@ -1042,8 +1205,9 @@
           "needs_human_review"
         ],
         "rejected_outputs": 0,
+        "regenerated": false,
         "explanation": "Contradictions between the declaration and the evidence (declared_before_incident) require a fraud review. These are risk indicators, not proof of fraud; no conclusion is drawn on coverage until the review is complete.",
-        "latency_ms_mean": 2.517,
+        "latency_ms_mean": 4.396,
         "llm_usage": {}
       }
     ]

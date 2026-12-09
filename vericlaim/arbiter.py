@@ -78,6 +78,19 @@ def arbitrate(store_in: EvidenceStore) -> ClaimDecision:
                     "The claim file is incomplete or invalid; it is sent to a handler. "
                     + "; ".join(intake.attributes.get("messages", [])), 0.95, risk="unknown")
 
+    # 1b. Claim type: only the auto chain is implemented.
+    dom = store.first("claim_domain")
+    if dom is None or dom.attributes.get("status") != "in_scope":
+        d.errors.append(ErrorState.INVALID_INPUT)
+        d.cite(dom.evidence_id if dom else (intake.evidence_id if intake else None))
+        d.reasoning.append(dom.claim if dom else "The claim type could not be established.")
+        status = dom.attributes.get("status") if dom else "unknown"
+        return done(Decision.UNDETERMINED, Route.HUMAN_REVIEW,
+                    ("The claim type is ambiguous; a handler must route it before any decision."
+                     if status == "ambiguous" else
+                     "This claim is outside the automobile chain handled by this prototype; it is sent to a handler.")
+                    + " " + (dom.claim if dom else ""), 0.9, risk="unknown")
+
     itype = store.first("incident_type")
     peril = itype.attributes.get("peril") if itype else None
     period = store.first("policy_period")

@@ -12,6 +12,7 @@ from .audit import HIGH_THRESHOLD, MEDIUM_THRESHOLD, WEIGHTS
 from . import audit
 from .intake import load_dataset, load_single_claim
 from .orchestrator import Orchestrator, RunResult
+from .support import check_support
 from .validator import CLAUSE_RE, validate_decision
 
 ROUTES = ["automatic", "human_review", "fraud_review"]
@@ -32,7 +33,7 @@ def run_split(dataset_dir: Path, contract: Path, repeats: int = 5, use_llm: bool
         result: RunResult | None = None
         for _ in range(repeats):
             result = orc.run(claim)
-            latencies.setdefault(claim.claim_id, []).append(result.total_ms)
+            latencies.setdefault(claim.claim_id, []).append(result.wall_ms)
         assert result is not None
         runs[claim.claim_id] = result
         d = result.decision
@@ -51,6 +52,7 @@ def run_split(dataset_dir: Path, contract: Path, repeats: int = 5, use_llm: bool
             "required_citations": required, "clause_citations": clause_cites, "retrieved_clauses": retrieved,
             "citations": d.citations,
             "citation_errors": validate_decision(d, result.store),
+            "support": check_support(d, result.store),
             "decision_ok": d.decision.value == exp.get("coverage_decision"),
             "route_ok": d.route.value == exp.get("route"),
             "risk_ok": d.fraud_risk == exp.get("fraud_risk"),
@@ -62,6 +64,7 @@ def run_split(dataset_dir: Path, contract: Path, repeats: int = 5, use_llm: bool
             "retrieval_recall": (len(set(required) & set(retrieved)) / len(required)) if required else None,
             "error_states": [s.value for s in d.error_states],
             "rejected_outputs": len(result.rejected_outputs),
+            "regenerated": any(st.stage == "arbiter" and st.status == "partial" for st in result.stages),
             "explanation": d.explanation,
             "latency_ms_mean": round(statistics.mean(latencies[claim.claim_id]), 3),
             "llm_usage": result.llm_usage,
@@ -123,6 +126,14 @@ def metrics(rows: list[dict], runs: dict[str, RunResult], latencies: dict[str, l
         "citation_existence_rate": 1.0 if not invalid else round(1 - invalid / n, 3),
         "contract_retrieval_recall": round(statistics.mean(retr), 3) if retr else None,
         "rejected_outputs": sum(r["rejected_outputs"] for r in rows),
+        "regenerated_outputs": sum(r["regenerated"] for r in rows),
+        "schema_errors": sum(any(st.stage == "store_validation" and st.status == "failed" for st in res.stages)
+                             for res in runs.values()),
+        "citation_support_rate": round(sum(r["support"]["supporting"] for r in rows)
+                                       / max(1, sum(r["support"]["citations"] for r in rows)), 3),
+        "unsupported_citations": {r["claim_id"]: r["support"]["unsupported"] for r in rows if r["support"]["unsupported"]},
+        "decisions_missing_required_support": {r["claim_id"]: r["support"]["missing"]
+                                               for r in rows if r["support"]["missing"]},
         "route_confusion_matrix": cm,
         "route_precision_recall": route_prf,
         "fraud_review_binary": {"tp": tp, "fp": fp, "fn": fn, "tn": tn,

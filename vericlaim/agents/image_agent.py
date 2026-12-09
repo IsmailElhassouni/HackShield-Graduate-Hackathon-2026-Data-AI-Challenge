@@ -196,7 +196,8 @@ def analyse_raster(path: Path) -> dict:
         if stat.stddev[0] < 8:
             raise ValueError("image is nearly uniform (blank, over/under-exposed)")
         small = im.resize((128, max(1, int(128 * h / w))))
-        px = list(small.getdata())
+        flat = getattr(small, "get_flattened_data", None)  # Pillow >= 12.1; getdata() is deprecated
+        px = list(flat() if flat else small.getdata())
     red = 0
     for r, g, b in px:
         hh, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)

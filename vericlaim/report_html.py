@@ -28,6 +28,8 @@ def _split(name: str, data: dict) -> str:
         ("Required clauses cited", _pct(m["required_citation_recall"])),
         ("Human/fraud review rate", _pct(m["human_review_rate"])),
         ("Invalid-citation decisions", str(m["decisions_with_invalid_citation"])),
+        ("Citations supporting the decision", _pct(m.get("citation_support_rate"))),
+        ("Rejected / regenerated outputs", f"{m.get('rejected_outputs', 0)} / {m.get('regenerated_outputs', 0)}"),
         ("Fraud-review F1", "n/a" if m["fraud_review_binary"]["f1"] is None else f"{m['fraud_review_binary']['f1']:.2f}"),
         ("Latency mean / p95", f"{m['latency_ms']['mean']:.1f} / {m['latency_ms']['p95']:.1f} ms"),
     ]
