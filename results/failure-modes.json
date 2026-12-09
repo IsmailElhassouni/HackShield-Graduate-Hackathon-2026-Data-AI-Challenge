@@ -1,0 +1,38 @@
+[
+  {
+    "probe": "Intact red car photo (raster)",
+    "expected": "no damage",
+    "got": "damage detected",
+    "kind": "false positive"
+  },
+  {
+    "probe": "Grey car with a dent, no red (raster)",
+    "expected": "damage",
+    "got": "no damage",
+    "kind": "false negative"
+  },
+  {
+    "probe": "Estimate with '1.850,00 \u20ac' and dd/mm/yyyy date",
+    "expected": "1850.0 / 2026-11-18",
+    "got": "1850.0 / 2026-11-18",
+    "kind": "ok"
+  },
+  {
+    "probe": "English quote 'Amount due: EUR 1,850.00', date in words",
+    "expected": "1850.0 / 2026-11-18",
+    "got": "None / None",
+    "kind": "extraction error"
+  },
+  {
+    "probe": "French description 'Choc arriere sur le hayon'",
+    "expected": "rear",
+    "got": "rear",
+    "kind": "ok"
+  },
+  {
+    "probe": "'Hit the passenger door' (side not named)",
+    "expected": "side",
+    "got": "none",
+    "kind": "extraction error"
+  }
+]

@@ -1,0 +1,226 @@
+[
+  {
+    "claim_id": "CLM-H-001",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2026-10-04",
+      "type": "collision",
+      "description": "Rear impact at a traffic light."
+    },
+    "estimated_amount_eur": 2400,
+    "attachments": [
+      "files/damage-rear.svg",
+      "files/estimate-rear.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-H-002",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2026-09-12",
+      "type": "collision",
+      "description": "Front bumper hit a bollard."
+    },
+    "estimated_amount_eur": 1400,
+    "attachments": [
+      "files/damage-front.png",
+      "files/estimate-front.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-H-003",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2025-12-20",
+      "type": "collision",
+      "description": "Rear impact in a car park."
+    },
+    "estimated_amount_eur": 2400,
+    "attachments": [
+      "files/damage-rear.svg",
+      "files/estimate-rear.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-H-004",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2026-10-04",
+      "type": "collision",
+      "description": "Rear impact at a traffic light."
+    },
+    "estimated_amount_eur": 2400,
+    "attachments": [
+      "files/photo-corrupt.png",
+      "files/estimate-rear.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-H-005",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2026-10-04",
+      "type": "collision",
+      "description": "Rear impact at a traffic light."
+    },
+    "estimated_amount_eur": 2400,
+    "attachments": [
+      "files/damage-rear.svg",
+      "files/estimate-rear.txt",
+      "files/statement.docx"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-H-006",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "type": "collision",
+      "description": "Rear impact."
+    },
+    "estimated_amount_eur": 2400,
+    "attachments": [
+      "files/damage-rear.svg",
+      "files/estimate-rear.txt"
+    ]
+  },
+  {
+    "claim_id": "CLM-H-007",
+    "policy_id": "POL-H-UNKNOWN",
+    "incident": {
+      "date": "2026-10-04",
+      "type": "collision",
+      "description": "Rear impact at a traffic light."
+    },
+    "estimated_amount_eur": 2400,
+    "attachments": [
+      "files/damage-rear.svg",
+      "files/estimate-rear.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-H-008",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2026-10-04",
+      "type": "collision",
+      "description": "Rear impact while reversing."
+    },
+    "estimated_amount_eur": 2400,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "files/estimate-rear.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-H-009",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2026-10-05",
+      "type": "glass",
+      "description": "Windscreen cracked by a stone."
+    },
+    "estimated_amount_eur": 650,
+    "attachments": [
+      "files/estimate-glass.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-H-010",
+    "policy_id": "POL-H-B",
+    "incident": {
+      "date": "2026-10-04",
+      "type": "collision",
+      "description": "Rear impact at a traffic light."
+    },
+    "estimated_amount_eur": 2400,
+    "attachments": [
+      "files/damage-rear.svg",
+      "files/estimate-rear.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-H-011",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2026-10-04",
+      "type": "collision",
+      "description": "Lateral scrape against a pillar."
+    },
+    "estimated_amount_eur": 1850,
+    "attachments": [
+      "../sample-claim/damage-left-side.svg",
+      "files/estimate-scanned.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-H-012",
+    "policy_id": "POL-H-C",
+    "incident": {
+      "date": "2026-10-04",
+      "type": "collision",
+      "description": "Rear impact at a traffic light."
+    },
+    "estimated_amount_eur": 2600,
+    "attachments": [
+      "files/damage-rear.svg",
+      "files/estimate-rear.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-H-013",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2026-10-04",
+      "type": "collision",
+      "description": "Rear impact, allegedly caused by a delivery van."
+    },
+    "estimated_amount_eur": 2400,
+    "attachments": [
+      "files/damage-rear.svg",
+      "files/estimate-rear.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-H-014",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2026-10-04",
+      "type": "collision",
+      "description": "Rear impact at a traffic light."
+    },
+    "estimated_amount_eur": 2400,
+    "attachments": [
+      "files/damage-rear.svg",
+      "files/estimate-rear-early.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-H-015",
+    "policy_id": "POL-H-A",
+    "incident": {
+      "date": "2026-10-04",
+      "type": "collision",
+      "description": "Rear impact at a traffic light."
+    },
+    "estimated_amount_eur": 2400,
+    "attachments": [
+      "files/damage-rear.svg",
+      "files/estimate-rear.txt"
+    ],
+    "reported_by": "policyholder",
+    "declared_at": "2026-10-01T10:00:00Z"
+  }
+]

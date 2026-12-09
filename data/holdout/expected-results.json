@@ -1,0 +1,157 @@
+[
+  {
+    "claim_id": "CLM-H-001",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "perturbation": "clean rear collision",
+    "eligible_amount_eur": 2000
+  },
+  {
+    "claim_id": "CLM-H-002",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "perturbation": "real PDF + raster image, 6% amount gap",
+    "eligible_amount_eur": 920.5
+  },
+  {
+    "claim_id": "CLM-H-003",
+    "coverage_decision": "not_covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01"
+    ],
+    "perturbation": "incident before policy start"
+  },
+  {
+    "claim_id": "CLM-H-004",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "perturbation": "corrupt image file"
+  },
+  {
+    "claim_id": "CLM-H-005",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "perturbation": "unsupported attachment type"
+  },
+  {
+    "claim_id": "CLM-H-006",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [],
+    "perturbation": "missing incident date"
+  },
+  {
+    "claim_id": "CLM-H-007",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "low",
+    "required_citations": [],
+    "perturbation": "unknown policy id"
+  },
+  {
+    "claim_id": "CLM-H-008",
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "medium",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "perturbation": "image zone contradicts declaration"
+  },
+  {
+    "claim_id": "CLM-H-009",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "low",
+    "required_citations": [],
+    "perturbation": "glass cover with no contract clause"
+  },
+  {
+    "claim_id": "CLM-H-010",
+    "coverage_decision": "not_covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01"
+    ],
+    "perturbation": "collision on liability-only policy"
+  },
+  {
+    "claim_id": "CLM-H-011",
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "perturbation": "scanned PDF without text layer"
+  },
+  {
+    "claim_id": "CLM-H-012",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "perturbation": "8% amount gap + recent policy (false-positive trap)",
+    "eligible_amount_eur": 2000
+  },
+  {
+    "claim_id": "CLM-H-013",
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "perturbation": "hedging word only (false-positive trap)",
+    "eligible_amount_eur": 2000
+  },
+  {
+    "claim_id": "CLM-H-014",
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "high",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "perturbation": "estimate dated before incident"
+  },
+  {
+    "claim_id": "CLM-H-015",
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "medium",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "perturbation": "declared before incident date"
+  }
+]

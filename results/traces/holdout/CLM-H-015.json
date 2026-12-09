@@ -1,0 +1,409 @@
+{
+  "decision": {
+    "claim_id": "CLM-H-015",
+    "decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_score": 0.4,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "The claim was declared on 2026-10-01, before the incident date 2026-10-04."
+    ],
+    "eligible_amount_eur": null,
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-declared-at",
+      "ev-form-incident-date"
+    ],
+    "confidence": 0.8,
+    "needs_human_review": true,
+    "error_states": [
+      "needs_human_review"
+    ],
+    "explanation": "Contradictions between the declaration and the evidence (declared_before_incident) require a fraud review. These are risk indicators, not proof of fraud; no conclusion is drawn on coverage until the review is complete.",
+    "reasoning": [
+      "Material contradictions: declared_before_incident; fraud score 0.4."
+    ]
+  },
+  "evidence_store": {
+    "claim_id": "CLM-H-015",
+    "domain": "auto",
+    "evidences": [
+      {
+        "evidence_id": "ev-form-intake-validation",
+        "source_type": "form",
+        "source_ref": "holdout/claims.json",
+        "claim": "The claim file passed validation.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "intake_validation",
+          "fatal": false,
+          "messages": [],
+          "states": []
+        }
+      },
+      {
+        "evidence_id": "ev-form-incident-date",
+        "source_type": "form",
+        "source_ref": "holdout/claims.json#/incident/date",
+        "claim": "The declared incident date is 2026-10-04.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "incident_date",
+          "incident_date": "2026-10-04"
+        }
+      },
+      {
+        "evidence_id": "ev-form-incident-type",
+        "source_type": "form",
+        "source_ref": "holdout/claims.json#/incident/type",
+        "claim": "The declared incident type is 'collision'.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "incident_type",
+          "peril": "collision",
+          "declared": true,
+          "perils_in_text": [
+            "collision"
+          ]
+        }
+      },
+      {
+        "evidence_id": "ev-form-description",
+        "source_type": "form",
+        "source_ref": "holdout/claims.json#/incident/description",
+        "claim": "The claimant describes the incident as: \"Rear impact at a traffic light.\"",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "description",
+          "text": "Rear impact at a traffic light.",
+          "zones": [
+            "rear"
+          ],
+          "declared_severity": "minor",
+          "hedging_terms": [],
+          "unwitnessed_terms": []
+        }
+      },
+      {
+        "evidence_id": "ev-form-declared-amount",
+        "source_type": "form",
+        "source_ref": "holdout/claims.json#/estimated_amount_eur",
+        "claim": "The claimant declares an estimated amount of 2400 EUR.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "declared_amount",
+          "amount_eur": 2400.0
+        }
+      },
+      {
+        "evidence_id": "ev-form-declared-at",
+        "source_type": "form",
+        "source_ref": "holdout/claims.json#/declared_at",
+        "claim": "The claim was declared at 2026-10-01T10:00:00Z.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "declared_at",
+          "declared_at": "2026-10-01T10:00:00Z"
+        }
+      },
+      {
+        "evidence_id": "ev-form-attachments",
+        "source_type": "form",
+        "source_ref": "holdout/claims.json#/attachments",
+        "claim": "2 attachment(s) submitted: 1 image(s), 1 document(s); 0 unusable at intake.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "attachment_inventory",
+          "images_submitted": 1,
+          "documents_submitted": 1,
+          "unusable": []
+        }
+      },
+      {
+        "evidence_id": "ev-image-damage-rear",
+        "source_type": "image",
+        "source_ref": "files/damage-rear.svg#rear",
+        "claim": "Image files/damage-rear.svg shows moderate damage on rear.",
+        "confidence": 0.9,
+        "attributes": {
+          "kind": "image_damage",
+          "damage_detected": true,
+          "damage_regions": 1,
+          "damage_to_body_ratio": 0.1471,
+          "severity": "moderate",
+          "view": "rear",
+          "zones": [
+            "rear"
+          ],
+          "method": "svg-geometry (red overlay) + metadata for view/side",
+          "metadata_text": "Vue arriere synthetique Vehicule vu de l'arriere avec une zone rouge sur le pare-chocs arriere."
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-estimate-rear-amount",
+        "source_type": "pdf",
+        "source_ref": "files/estimate-rear.txt#montant total ttc: 2 400,00 eur",
+        "claim": "The repair estimate states a total of 2400 EUR.",
+        "confidence": 0.97,
+        "attributes": {
+          "kind": "estimate_amount",
+          "amount_eur": 2400.0
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-estimate-rear-date",
+        "source_type": "pdf",
+        "source_ref": "files/estimate-rear.txt#date",
+        "claim": "The repair estimate is dated 2026-10-06.",
+        "confidence": 0.97,
+        "attributes": {
+          "kind": "estimate_date",
+          "estimate_date": "2026-10-06"
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-estimate-rear-zone",
+        "source_type": "pdf",
+        "source_ref": "files/estimate-rear.txt#zone",
+        "claim": "The repair estimate covers: pare-chocs arriere.",
+        "confidence": 0.9,
+        "attributes": {
+          "kind": "estimate_zone",
+          "zones": [
+            "rear"
+          ],
+          "zone_text": "pare-chocs arriere"
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-estimate-rear-reference",
+        "source_type": "pdf",
+        "source_ref": "files/estimate-rear.txt#reference",
+        "claim": "The repair estimate reference is DEV-H001.",
+        "confidence": 0.95,
+        "attributes": {
+          "kind": "estimate_reference",
+          "reference": "DEV-H001"
+        }
+      },
+      {
+        "evidence_id": "ev-policy-period",
+        "source_type": "contract",
+        "source_ref": "policy:POL-H-A#effective",
+        "claim": "Policy POL-H-A is effective from 2026-01-01 to 2026-12-31; the declared incident date 2026-10-04 is inside this period.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "policy_period",
+          "effective_from": "2026-01-01",
+          "effective_to": "2026-12-31",
+          "incident_in_period": true,
+          "days_since_policy_start": 276
+        }
+      },
+      {
+        "evidence_id": "ev-policy-coverage",
+        "source_type": "contract",
+        "source_ref": "policy:POL-H-A#coverage",
+        "claim": "Policy POL-H-A (auto-premium) covers: collision_damage, theft, glass.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "policy_coverage",
+          "coverage": [
+            "collision_damage",
+            "theft",
+            "glass"
+          ],
+          "product": "auto-premium"
+        }
+      },
+      {
+        "evidence_id": "ev-policy-deductible",
+        "source_type": "contract",
+        "source_ref": "policy:POL-H-A#deductible",
+        "claim": "Policy POL-H-A sets a deductible of 400 EUR.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "deductible",
+          "deductible_eur": 400.0
+        }
+      },
+      {
+        "evidence_id": "ev-contract-c-01",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-01",
+        "claim": "Clause C-01 (Collision damage): Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "contract_clause",
+          "clause_id": "C-01",
+          "title": "Collision damage",
+          "needs": [
+            "coverage"
+          ],
+          "retrieval_score": 11.23,
+          "query": "collision impact choc crash accident accrochage collision damage covered policy effective dates consistent declared event Rear impact at a traffic light.",
+          "is_exclusion": false
+        }
+      },
+      {
+        "evidence_id": "ev-contract-c-03",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-03",
+        "claim": "Clause C-03 (Evidence requirement): The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "contract_clause",
+          "clause_id": "C-03",
+          "title": "Evidence requirement",
+          "needs": [
+            "evidence_requirement"
+          ],
+          "retrieval_score": 15.247,
+          "query": "claimant must provide description incident reasonable evidence damage missing evidence human review",
+          "is_exclusion": false
+        }
+      },
+      {
+        "evidence_id": "ev-contract-c-04",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-04",
+        "claim": "Clause C-04 (Fraud review): Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "contract_clause",
+          "clause_id": "C-04",
+          "title": "Fraud review",
+          "needs": [
+            "fraud_review"
+          ],
+          "retrieval_score": 11.137,
+          "query": "material contradictions declared date damage description repair estimate fraud review signal",
+          "is_exclusion": false
+        }
+      },
+      {
+        "evidence_id": "ev-contract-c-05",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-05",
+        "claim": "Clause C-05 (Deductible): When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "contract_clause",
+          "clause_id": "C-05",
+          "title": "Deductible",
+          "needs": [
+            "deductible"
+          ],
+          "retrieval_score": 11.962,
+          "query": "covered claim accepted deductible subtracted eligible repair amount",
+          "is_exclusion": false
+        }
+      }
+    ],
+    "fraud": {
+      "score": 0.4,
+      "signals": [
+        "[declared_before_incident, w=0.4] The claim was declared on 2026-10-01, before the incident date 2026-10-04. (evidence: ev-form-declared-at, ev-form-incident-date)"
+      ],
+      "risk_band": "medium",
+      "details": [
+        {
+          "code": "declared_before_incident",
+          "description": "The claim was declared on 2026-10-01, before the incident date 2026-10-04.",
+          "weight": 0.4,
+          "evidence_ids": [
+            "ev-form-declared-at",
+            "ev-form-incident-date"
+          ]
+        }
+      ]
+    },
+    "consistency": {
+      "status": "inconsistent",
+      "issues": [
+        "[declared_before_incident] The claim was declared on 2026-10-01, before the incident date 2026-10-04."
+      ],
+      "material_codes": [
+        "declared_before_incident"
+      ],
+      "evidence_gaps": []
+    }
+  },
+  "stages": [
+    {
+      "stage": "intake",
+      "status": "ok",
+      "duration_ms": 0.009,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "form_agent",
+      "status": "ok",
+      "duration_ms": 0.184,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "image_agent",
+      "status": "ok",
+      "duration_ms": 0.526,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "document_agent",
+      "status": "ok",
+      "duration_ms": 0.324,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "policy_agent",
+      "status": "ok",
+      "duration_ms": 0.019,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "contract_retrieval",
+      "status": "ok",
+      "duration_ms": 0.224,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "consistency_fraud",
+      "status": "ok",
+      "duration_ms": 0.072,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "store_validation",
+      "status": "ok",
+      "duration_ms": 0.995,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "arbiter",
+      "status": "ok",
+      "duration_ms": 0.203,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "letter",
+      "status": "ok",
+      "duration_ms": 0.016,
+      "error_state": null,
+      "message": "template"
+    }
+  ],
+  "letter": "Subject: your claim CLM-H-015\n\nDear policyholder,\n\nYour claim requires additional verification by a claims specialist before a decision can be made. This is a standard check and does not prejudge the outcome. A handler will contact you.\n\nBasis of this letter:\n- The claim was declared at 2026-10-01T10:00:00Z.\n- The declared incident date is 2026-10-04.\n\nThis is a draft generated by the VeriClaim prototype and must be checked by a handler.\n",
+  "rejected_outputs": [],
+  "llm_usage": {},
+  "total_ms": 2.57
+}

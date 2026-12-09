@@ -1,0 +1,343 @@
+{
+  "decision": {
+    "claim_id": "CLM-H-009",
+    "decision": "undetermined",
+    "route": "human_review",
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "eligible_amount_eur": null,
+    "citations": [
+      "ev-policy-coverage"
+    ],
+    "confidence": 0.6,
+    "needs_human_review": true,
+    "error_states": [
+      "needs_human_review"
+    ],
+    "explanation": "The policy lists 'glass', but no contract clause defining this cover was found.",
+    "reasoning": [
+      "No contract clause covering 'glass' was retrieved."
+    ]
+  },
+  "evidence_store": {
+    "claim_id": "CLM-H-009",
+    "domain": "auto",
+    "evidences": [
+      {
+        "evidence_id": "ev-form-intake-validation",
+        "source_type": "form",
+        "source_ref": "holdout/claims.json",
+        "claim": "The claim file passed validation.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "intake_validation",
+          "fatal": false,
+          "messages": [],
+          "states": []
+        }
+      },
+      {
+        "evidence_id": "ev-form-incident-date",
+        "source_type": "form",
+        "source_ref": "holdout/claims.json#/incident/date",
+        "claim": "The declared incident date is 2026-10-05.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "incident_date",
+          "incident_date": "2026-10-05"
+        }
+      },
+      {
+        "evidence_id": "ev-form-incident-type",
+        "source_type": "form",
+        "source_ref": "holdout/claims.json#/incident/type",
+        "claim": "The declared incident type is 'glass'.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "incident_type",
+          "peril": "glass",
+          "declared": true,
+          "perils_in_text": [
+            "glass"
+          ]
+        }
+      },
+      {
+        "evidence_id": "ev-form-description",
+        "source_type": "form",
+        "source_ref": "holdout/claims.json#/incident/description",
+        "claim": "The claimant describes the incident as: \"Windscreen cracked by a stone.\"",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "description",
+          "text": "Windscreen cracked by a stone.",
+          "zones": [
+            "glass"
+          ],
+          "declared_severity": null,
+          "hedging_terms": [],
+          "unwitnessed_terms": []
+        }
+      },
+      {
+        "evidence_id": "ev-form-declared-amount",
+        "source_type": "form",
+        "source_ref": "holdout/claims.json#/estimated_amount_eur",
+        "claim": "The claimant declares an estimated amount of 650 EUR.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "declared_amount",
+          "amount_eur": 650.0
+        }
+      },
+      {
+        "evidence_id": "ev-form-attachments",
+        "source_type": "form",
+        "source_ref": "holdout/claims.json#/attachments",
+        "claim": "1 attachment(s) submitted: 0 image(s), 1 document(s); 0 unusable at intake.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "attachment_inventory",
+          "images_submitted": 0,
+          "documents_submitted": 1,
+          "unusable": []
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-estimate-glass-amount",
+        "source_type": "pdf",
+        "source_ref": "files/estimate-glass.txt#montant total ttc: 650 eur",
+        "claim": "The repair estimate states a total of 650 EUR.",
+        "confidence": 0.97,
+        "attributes": {
+          "kind": "estimate_amount",
+          "amount_eur": 650.0
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-estimate-glass-date",
+        "source_type": "pdf",
+        "source_ref": "files/estimate-glass.txt#date",
+        "claim": "The repair estimate is dated 2026-10-07.",
+        "confidence": 0.97,
+        "attributes": {
+          "kind": "estimate_date",
+          "estimate_date": "2026-10-07"
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-estimate-glass-zone",
+        "source_type": "pdf",
+        "source_ref": "files/estimate-glass.txt#zone",
+        "claim": "The repair estimate covers: pare-brise.",
+        "confidence": 0.9,
+        "attributes": {
+          "kind": "estimate_zone",
+          "zones": [
+            "glass"
+          ],
+          "zone_text": "pare-brise"
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-estimate-glass-reference",
+        "source_type": "pdf",
+        "source_ref": "files/estimate-glass.txt#reference",
+        "claim": "The repair estimate reference is DEV-H009.",
+        "confidence": 0.95,
+        "attributes": {
+          "kind": "estimate_reference",
+          "reference": "DEV-H009"
+        }
+      },
+      {
+        "evidence_id": "ev-policy-period",
+        "source_type": "contract",
+        "source_ref": "policy:POL-H-A#effective",
+        "claim": "Policy POL-H-A is effective from 2026-01-01 to 2026-12-31; the declared incident date 2026-10-05 is inside this period.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "policy_period",
+          "effective_from": "2026-01-01",
+          "effective_to": "2026-12-31",
+          "incident_in_period": true,
+          "days_since_policy_start": 277
+        }
+      },
+      {
+        "evidence_id": "ev-policy-coverage",
+        "source_type": "contract",
+        "source_ref": "policy:POL-H-A#coverage",
+        "claim": "Policy POL-H-A (auto-premium) covers: collision_damage, theft, glass.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "policy_coverage",
+          "coverage": [
+            "collision_damage",
+            "theft",
+            "glass"
+          ],
+          "product": "auto-premium"
+        }
+      },
+      {
+        "evidence_id": "ev-policy-deductible",
+        "source_type": "contract",
+        "source_ref": "policy:POL-H-A#deductible",
+        "claim": "Policy POL-H-A sets a deductible of 400 EUR.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "deductible",
+          "deductible_eur": 400.0
+        }
+      },
+      {
+        "evidence_id": "ev-contract-c-03",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-03",
+        "claim": "Clause C-03 (Evidence requirement): The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "contract_clause",
+          "clause_id": "C-03",
+          "title": "Evidence requirement",
+          "needs": [
+            "evidence_requirement"
+          ],
+          "retrieval_score": 15.247,
+          "query": "claimant must provide description incident reasonable evidence damage missing evidence human review",
+          "is_exclusion": false
+        }
+      },
+      {
+        "evidence_id": "ev-contract-c-04",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-04",
+        "claim": "Clause C-04 (Fraud review): Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "contract_clause",
+          "clause_id": "C-04",
+          "title": "Fraud review",
+          "needs": [
+            "fraud_review"
+          ],
+          "retrieval_score": 11.137,
+          "query": "material contradictions declared date damage description repair estimate fraud review signal",
+          "is_exclusion": false
+        }
+      },
+      {
+        "evidence_id": "ev-contract-c-05",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-05",
+        "claim": "Clause C-05 (Deductible): When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "contract_clause",
+          "clause_id": "C-05",
+          "title": "Deductible",
+          "needs": [
+            "deductible"
+          ],
+          "retrieval_score": 11.962,
+          "query": "covered claim accepted deductible subtracted eligible repair amount",
+          "is_exclusion": false
+        }
+      }
+    ],
+    "fraud": {
+      "score": 0.0,
+      "signals": [
+        "No fraud indicator detected among the checks performed."
+      ],
+      "risk_band": "low",
+      "details": []
+    },
+    "consistency": {
+      "status": "consistent",
+      "issues": [
+        "[note] No image shows the damage; the estimate is the only damage evidence."
+      ],
+      "material_codes": [],
+      "evidence_gaps": []
+    }
+  },
+  "stages": [
+    {
+      "stage": "intake",
+      "status": "ok",
+      "duration_ms": 0.008,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "form_agent",
+      "status": "ok",
+      "duration_ms": 0.179,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "image_agent",
+      "status": "ok",
+      "duration_ms": 0.001,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "document_agent",
+      "status": "ok",
+      "duration_ms": 0.295,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "policy_agent",
+      "status": "ok",
+      "duration_ms": 0.017,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "contract_retrieval",
+      "status": "ok",
+      "duration_ms": 0.193,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "consistency_fraud",
+      "status": "ok",
+      "duration_ms": 0.04,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "store_validation",
+      "status": "ok",
+      "duration_ms": 0.794,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "arbiter",
+      "status": "ok",
+      "duration_ms": 0.135,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "letter",
+      "status": "ok",
+      "duration_ms": 0.008,
+      "error_state": null,
+      "message": "template"
+    }
+  ],
+  "letter": "Subject: your claim CLM-H-009\n\nDear policyholder,\n\nYour claim cannot be decided automatically. A claims handler will review it and may ask you for additional documents.\n\nBasis of this letter:\n- Policy POL-H-A (auto-premium) covers: collision_damage, theft, glass.\n\nThis is a draft generated by the VeriClaim prototype and must be checked by a handler.\n",
+  "rejected_outputs": [],
+  "llm_usage": {},
+  "total_ms": 1.67
+}

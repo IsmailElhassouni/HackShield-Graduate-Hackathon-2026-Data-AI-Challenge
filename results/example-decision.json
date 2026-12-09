@@ -1,0 +1,26 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 1550.0,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-policy-period",
+    "ev-policy-coverage",
+    "ev-image-damage-left-side",
+    "ev-pdf-repair-estimate-amount",
+    "ev-policy-deductible",
+    "C-01",
+    "C-05"
+  ],
+  "confidence": 0.9,
+  "needs_human_review": false,
+  "error_states": [],
+  "explanation": "Collision covered under clause C-01. The eligible amount is the repair estimate of 1850 EUR minus the 300 EUR deductible (clause C-05): 1550 EUR.",
+  "reasoning": [
+    "Covered under C-01; deductible applied under C-05: 1850 - 300 = 1550 EUR."
+  ]
+}

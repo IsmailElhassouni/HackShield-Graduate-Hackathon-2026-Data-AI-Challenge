@@ -1,0 +1,6 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-H009
+Vehicule: modele fictif VC-02
+Zone: pare-brise
+Montant total TTC: 650 EUR
+Date du devis: 2026-10-07

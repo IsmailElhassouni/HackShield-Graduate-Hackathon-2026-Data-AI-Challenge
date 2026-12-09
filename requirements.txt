@@ -1,0 +1,10 @@
+# Core pipeline
+pydantic>=2.6
+jsonschema>=4.21
+pypdf>=4.0
+pillow>=10.0
+# Holdout generation and PDF report
+reportlab>=4.0
+# Tests
+pytest>=8.0
+

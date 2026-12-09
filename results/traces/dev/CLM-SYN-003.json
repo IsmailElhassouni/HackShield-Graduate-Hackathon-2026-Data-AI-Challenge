@@ -1,0 +1,448 @@
+{
+  "decision": {
+    "claim_id": "CLM-SYN-003",
+    "decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_score": 0.841,
+    "fraud_risk": "high",
+    "fraud_signals": [
+      "The repair estimate is dated 2026-11-18, 7 day(s) before the declared incident date 2026-11-25.",
+      "Declared amount 9800 EUR differs from the repair estimate 1850 EUR (ratio 5.30).",
+      "The declaration describes severe damage but the images show at most moderate damage.",
+      "The narrative uses hedging terms: alleged.",
+      "Unwitnessed circumstances: overnight."
+    ],
+    "eligible_amount_eur": null,
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-pdf-repair-estimate-date",
+      "ev-form-incident-date",
+      "ev-form-declared-amount",
+      "ev-pdf-repair-estimate-amount",
+      "ev-form-description",
+      "ev-image-damage-left-side"
+    ],
+    "confidence": 0.8,
+    "needs_human_review": true,
+    "error_states": [
+      "needs_human_review"
+    ],
+    "explanation": "Contradictions between the declaration and the evidence (estimate_predates_incident, amount_inflated_major, severity_mismatch) require a fraud review. These are risk indicators, not proof of fraud; no conclusion is drawn on coverage until the review is complete.",
+    "reasoning": [
+      "Material contradictions: estimate_predates_incident, amount_inflated_major, severity_mismatch; fraud score 0.841."
+    ]
+  },
+  "evidence_store": {
+    "claim_id": "CLM-SYN-003",
+    "domain": "auto",
+    "evidences": [
+      {
+        "evidence_id": "ev-form-intake-validation",
+        "source_type": "form",
+        "source_ref": "synthetic-dataset/claims.json",
+        "claim": "The claim file passed validation.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "intake_validation",
+          "fatal": false,
+          "messages": [],
+          "states": []
+        }
+      },
+      {
+        "evidence_id": "ev-form-incident-date",
+        "source_type": "form",
+        "source_ref": "synthetic-dataset/claims.json#/incident/date",
+        "claim": "The declared incident date is 2026-11-25.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "incident_date",
+          "incident_date": "2026-11-25"
+        }
+      },
+      {
+        "evidence_id": "ev-form-incident-type",
+        "source_type": "form",
+        "source_ref": "synthetic-dataset/claims.json#/incident/type",
+        "claim": "The declared incident type is 'collision'.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "incident_type",
+          "peril": "collision",
+          "declared": true,
+          "perils_in_text": []
+        }
+      },
+      {
+        "evidence_id": "ev-form-description",
+        "source_type": "form",
+        "source_ref": "synthetic-dataset/claims.json#/incident/description",
+        "claim": "The claimant describes the incident as: \"Major damage reported after an alleged overnight incident.\"",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "description",
+          "text": "Major damage reported after an alleged overnight incident.",
+          "zones": [],
+          "declared_severity": "severe",
+          "hedging_terms": [
+            "alleged"
+          ],
+          "unwitnessed_terms": [
+            "overnight"
+          ]
+        }
+      },
+      {
+        "evidence_id": "ev-form-declared-amount",
+        "source_type": "form",
+        "source_ref": "synthetic-dataset/claims.json#/estimated_amount_eur",
+        "claim": "The claimant declares an estimated amount of 9800 EUR.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "declared_amount",
+          "amount_eur": 9800.0
+        }
+      },
+      {
+        "evidence_id": "ev-form-attachments",
+        "source_type": "form",
+        "source_ref": "synthetic-dataset/claims.json#/attachments",
+        "claim": "2 attachment(s) submitted: 1 image(s), 1 document(s); 0 unusable at intake.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "attachment_inventory",
+          "images_submitted": 1,
+          "documents_submitted": 1,
+          "unusable": []
+        }
+      },
+      {
+        "evidence_id": "ev-image-damage-left-side",
+        "source_type": "image",
+        "source_ref": "../sample-claim/damage-left-side.svg#side",
+        "claim": "Image ../sample-claim/damage-left-side.svg shows moderate damage on left_side.",
+        "confidence": 0.9,
+        "attributes": {
+          "kind": "image_damage",
+          "damage_detected": true,
+          "damage_regions": 1,
+          "damage_to_body_ratio": 0.0964,
+          "severity": "moderate",
+          "view": "side",
+          "zones": [
+            "left_side"
+          ],
+          "method": "svg-geometry (red overlay) + metadata for view/side",
+          "metadata_text": "Illustration synthetique d'un dommage lateral Vehicule vu de cote avec une zone rouge sur la portiere avant gauche."
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-repair-estimate-amount",
+        "source_type": "pdf",
+        "source_ref": "../sample-claim/repair-estimate.txt#montant total ttc: 1850 eur",
+        "claim": "The repair estimate states a total of 1850 EUR.",
+        "confidence": 0.97,
+        "attributes": {
+          "kind": "estimate_amount",
+          "amount_eur": 1850.0
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-repair-estimate-date",
+        "source_type": "pdf",
+        "source_ref": "../sample-claim/repair-estimate.txt#date",
+        "claim": "The repair estimate is dated 2026-11-18.",
+        "confidence": 0.97,
+        "attributes": {
+          "kind": "estimate_date",
+          "estimate_date": "2026-11-18"
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-repair-estimate-zone",
+        "source_type": "pdf",
+        "source_ref": "../sample-claim/repair-estimate.txt#zone",
+        "claim": "The repair estimate covers: aile avant gauche et portiere avant gauche.",
+        "confidence": 0.9,
+        "attributes": {
+          "kind": "estimate_zone",
+          "zones": [
+            "left_side"
+          ],
+          "zone_text": "aile avant gauche et portiere avant gauche"
+        }
+      },
+      {
+        "evidence_id": "ev-pdf-repair-estimate-reference",
+        "source_type": "pdf",
+        "source_ref": "../sample-claim/repair-estimate.txt#reference",
+        "claim": "The repair estimate reference is DEV-001.",
+        "confidence": 0.95,
+        "attributes": {
+          "kind": "estimate_reference",
+          "reference": "DEV-001"
+        }
+      },
+      {
+        "evidence_id": "ev-policy-period",
+        "source_type": "contract",
+        "source_ref": "policy:POL-SYN-AUTO-003#effective",
+        "claim": "Policy POL-SYN-AUTO-003 is effective from 2026-06-01 to 2026-12-31; the declared incident date 2026-11-25 is inside this period.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "policy_period",
+          "effective_from": "2026-06-01",
+          "effective_to": "2026-12-31",
+          "incident_in_period": true,
+          "days_since_policy_start": 177
+        }
+      },
+      {
+        "evidence_id": "ev-policy-coverage",
+        "source_type": "contract",
+        "source_ref": "policy:POL-SYN-AUTO-003#coverage",
+        "claim": "Policy POL-SYN-AUTO-003 (auto-standard) covers: collision_damage.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "policy_coverage",
+          "coverage": [
+            "collision_damage"
+          ],
+          "product": "auto-standard"
+        }
+      },
+      {
+        "evidence_id": "ev-policy-deductible",
+        "source_type": "contract",
+        "source_ref": "policy:POL-SYN-AUTO-003#deductible",
+        "claim": "Policy POL-SYN-AUTO-003 sets a deductible of 750 EUR.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "deductible",
+          "deductible_eur": 750.0
+        }
+      },
+      {
+        "evidence_id": "ev-contract-c-01",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-01",
+        "claim": "Clause C-01 (Collision damage): Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "contract_clause",
+          "clause_id": "C-01",
+          "title": "Collision damage",
+          "needs": [
+            "coverage"
+          ],
+          "retrieval_score": 14.296,
+          "query": "collision impact choc crash accident accrochage collision damage covered policy effective dates consistent declared event Major damage reported after an alleged overnight incident.",
+          "is_exclusion": false
+        }
+      },
+      {
+        "evidence_id": "ev-contract-c-03",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-03",
+        "claim": "Clause C-03 (Evidence requirement): The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "contract_clause",
+          "clause_id": "C-03",
+          "title": "Evidence requirement",
+          "needs": [
+            "evidence_requirement"
+          ],
+          "retrieval_score": 15.247,
+          "query": "claimant must provide description incident reasonable evidence damage missing evidence human review",
+          "is_exclusion": false
+        }
+      },
+      {
+        "evidence_id": "ev-contract-c-04",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-04",
+        "claim": "Clause C-04 (Fraud review): Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "contract_clause",
+          "clause_id": "C-04",
+          "title": "Fraud review",
+          "needs": [
+            "fraud_review"
+          ],
+          "retrieval_score": 11.137,
+          "query": "material contradictions declared date damage description repair estimate fraud review signal",
+          "is_exclusion": false
+        }
+      },
+      {
+        "evidence_id": "ev-contract-c-05",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-05",
+        "claim": "Clause C-05 (Deductible): When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+        "confidence": 1.0,
+        "attributes": {
+          "kind": "contract_clause",
+          "clause_id": "C-05",
+          "title": "Deductible",
+          "needs": [
+            "deductible"
+          ],
+          "retrieval_score": 11.962,
+          "query": "covered claim accepted deductible subtracted eligible repair amount",
+          "is_exclusion": false
+        }
+      }
+    ],
+    "fraud": {
+      "score": 0.841,
+      "signals": [
+        "[estimate_predates_incident, w=0.55] The repair estimate is dated 2026-11-18, 7 day(s) before the declared incident date 2026-11-25. (evidence: ev-pdf-repair-estimate-date, ev-form-incident-date)",
+        "[amount_inflated_major, w=0.45] Declared amount 9800 EUR differs from the repair estimate 1850 EUR (ratio 5.30). (evidence: ev-form-declared-amount, ev-pdf-repair-estimate-amount)",
+        "[severity_mismatch, w=0.25] The declaration describes severe damage but the images show at most moderate damage. (evidence: ev-form-description, ev-image-damage-left-side)",
+        "[hedged_narrative, w=0.1] The narrative uses hedging terms: alleged. (evidence: ev-form-description)",
+        "[unwitnessed_event, w=0.05] Unwitnessed circumstances: overnight. (evidence: ev-form-description)"
+      ],
+      "risk_band": "high",
+      "details": [
+        {
+          "code": "estimate_predates_incident",
+          "description": "The repair estimate is dated 2026-11-18, 7 day(s) before the declared incident date 2026-11-25.",
+          "weight": 0.55,
+          "evidence_ids": [
+            "ev-pdf-repair-estimate-date",
+            "ev-form-incident-date"
+          ]
+        },
+        {
+          "code": "amount_inflated_major",
+          "description": "Declared amount 9800 EUR differs from the repair estimate 1850 EUR (ratio 5.30).",
+          "weight": 0.45,
+          "evidence_ids": [
+            "ev-form-declared-amount",
+            "ev-pdf-repair-estimate-amount"
+          ]
+        },
+        {
+          "code": "severity_mismatch",
+          "description": "The declaration describes severe damage but the images show at most moderate damage.",
+          "weight": 0.25,
+          "evidence_ids": [
+            "ev-form-description",
+            "ev-image-damage-left-side"
+          ]
+        },
+        {
+          "code": "hedged_narrative",
+          "description": "The narrative uses hedging terms: alleged.",
+          "weight": 0.1,
+          "evidence_ids": [
+            "ev-form-description"
+          ]
+        },
+        {
+          "code": "unwitnessed_event",
+          "description": "Unwitnessed circumstances: overnight.",
+          "weight": 0.05,
+          "evidence_ids": [
+            "ev-form-description"
+          ]
+        }
+      ]
+    },
+    "consistency": {
+      "status": "inconsistent",
+      "issues": [
+        "[estimate_predates_incident] The repair estimate is dated 2026-11-18, 7 day(s) before the declared incident date 2026-11-25.",
+        "[amount_inflated_major] Declared amount 9800 EUR differs from the repair estimate 1850 EUR (ratio 5.30).",
+        "[severity_mismatch] The declaration describes severe damage but the images show at most moderate damage.",
+        "[hedged_narrative] The narrative uses hedging terms: alleged.",
+        "[unwitnessed_event] Unwitnessed circumstances: overnight."
+      ],
+      "material_codes": [
+        "estimate_predates_incident",
+        "amount_inflated_major",
+        "severity_mismatch"
+      ],
+      "evidence_gaps": []
+    }
+  },
+  "stages": [
+    {
+      "stage": "intake",
+      "status": "ok",
+      "duration_ms": 0.009,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "form_agent",
+      "status": "ok",
+      "duration_ms": 0.176,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "image_agent",
+      "status": "ok",
+      "duration_ms": 0.662,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "document_agent",
+      "status": "ok",
+      "duration_ms": 0.328,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "policy_agent",
+      "status": "ok",
+      "duration_ms": 0.019,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "contract_retrieval",
+      "status": "ok",
+      "duration_ms": 0.222,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "consistency_fraud",
+      "status": "ok",
+      "duration_ms": 0.082,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "store_validation",
+      "status": "ok",
+      "duration_ms": 0.937,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "arbiter",
+      "status": "ok",
+      "duration_ms": 0.203,
+      "error_state": null,
+      "message": ""
+    },
+    {
+      "stage": "letter",
+      "status": "ok",
+      "duration_ms": 0.022,
+      "error_state": null,
+      "message": "template"
+    }
+  ],
+  "letter": "Subject: your claim CLM-SYN-003\n\nDear policyholder,\n\nYour claim requires additional verification by a claims specialist before a decision can be made. This is a standard check and does not prejudge the outcome. A handler will contact you.\n\nBasis of this letter:\n- The repair estimate is dated 2026-11-18.\n- The declared incident date is 2026-11-25.\n- The claimant declares an estimated amount of 9800 EUR.\n- The repair estimate states a total of 1850 EUR.\n- The claimant describes the incident as: \"Major damage reported after an alleged overnight incident.\"\n- Image ../sample-claim/damage-left-side.svg shows moderate damage on left_side.\n\nThis is a draft generated by the VeriClaim prototype and must be checked by a handler.\n",
+  "rejected_outputs": [],
+  "llm_usage": {},
+  "total_ms": 2.66
+}

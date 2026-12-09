@@ -1,0 +1,1149 @@
+{
+  "dev": {
+    "metrics": {
+      "n_claims": 4,
+      "decision_accuracy": 1.0,
+      "route_accuracy": 1.0,
+      "fraud_risk_band_accuracy": 1.0,
+      "required_citation_recall": 1.0,
+      "eligible_amount_exact_match": 1.0,
+      "fully_correct_rate": 1.0,
+      "human_review_rate": 0.5,
+      "automatic_rate": 0.5,
+      "decisions_with_invalid_citation": 0,
+      "citations_total": 22,
+      "citation_existence_rate": 1.0,
+      "contract_retrieval_recall": 1.0,
+      "rejected_outputs": 0,
+      "route_confusion_matrix": {
+        "automatic": {
+          "automatic": 2,
+          "human_review": 0,
+          "fraud_review": 0
+        },
+        "human_review": {
+          "automatic": 0,
+          "human_review": 1,
+          "fraud_review": 0
+        },
+        "fraud_review": {
+          "automatic": 0,
+          "human_review": 0,
+          "fraud_review": 1
+        }
+      },
+      "route_precision_recall": {
+        "automatic": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2
+        },
+        "human_review": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1
+        },
+        "fraud_review": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1
+        }
+      },
+      "fraud_review_binary": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "fraud_scores": {
+        "CLM-SYN-001": 0.0,
+        "CLM-SYN-002": 0.0,
+        "CLM-SYN-003": 0.841,
+        "CLM-SYN-004": 0.15
+      },
+      "fraud_thresholds": {
+        "medium": 0.25,
+        "high": 0.5
+      },
+      "latency_ms": {
+        "mean": 2.292,
+        "p95": 3.19,
+        "max": 7.6,
+        "runs": 80
+      },
+      "stage_failure_rate": {
+        "intake": 0.0,
+        "form_agent": 0.0,
+        "image_agent": 0.0,
+        "document_agent": 0.0,
+        "policy_agent": 0.0,
+        "contract_retrieval": 0.0,
+        "consistency_fraud": 0.0,
+        "store_validation": 0.0,
+        "arbiter": 0.0,
+        "letter": 0.0
+      },
+      "llm_cost_usd_per_claim": 0.0
+    },
+    "rows": [
+      {
+        "claim_id": "CLM-SYN-001",
+        "perturbation": "",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "expected_fraud_risk": "low",
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "expected_amount": null,
+        "eligible_amount": 1550.0,
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "retrieved_clauses": [
+          "C-01",
+          "C-03",
+          "C-04",
+          "C-05"
+        ],
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "ev-policy-coverage",
+          "ev-image-damage-left-side",
+          "ev-pdf-repair-estimate-amount",
+          "ev-policy-deductible",
+          "C-01",
+          "C-05"
+        ],
+        "citation_errors": [],
+        "decision_ok": true,
+        "route_ok": true,
+        "risk_ok": true,
+        "citations_ok": true,
+        "amount_ok": true,
+        "retrieval_recall": 1.0,
+        "error_states": [],
+        "rejected_outputs": 0,
+        "explanation": "Collision covered under clause C-01. The eligible amount is the repair estimate of 1850 EUR minus the 300 EUR deductible (clause C-05): 1550 EUR.",
+        "latency_ms_mean": 2.818,
+        "llm_usage": {}
+      },
+      {
+        "claim_id": "CLM-SYN-002",
+        "perturbation": "",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "expected_fraud_risk": "unknown",
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "expected_amount": null,
+        "eligible_amount": null,
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_citations": [
+          "C-03"
+        ],
+        "retrieved_clauses": [
+          "C-01",
+          "C-03",
+          "C-04",
+          "C-05"
+        ],
+        "citations": [
+          "C-03",
+          "ev-form-attachments",
+          "ev-image-damage-front-bumper"
+        ],
+        "citation_errors": [],
+        "decision_ok": true,
+        "route_ok": true,
+        "risk_ok": true,
+        "citations_ok": true,
+        "amount_ok": true,
+        "retrieval_recall": 1.0,
+        "error_states": [
+          "needs_human_review"
+        ],
+        "rejected_outputs": 0,
+        "explanation": "Required evidence is missing or unusable. Missing evidence does not indicate fraud; a handler must obtain it before a decision.",
+        "latency_ms_mean": 1.677,
+        "llm_usage": {}
+      },
+      {
+        "claim_id": "CLM-SYN-003",
+        "perturbation": "",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "fraud_review",
+        "route": "fraud_review",
+        "expected_fraud_risk": "high",
+        "fraud_risk": "high",
+        "fraud_score": 0.841,
+        "expected_amount": null,
+        "eligible_amount": null,
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ],
+        "clause_citations": [
+          "C-01",
+          "C-04"
+        ],
+        "retrieved_clauses": [
+          "C-01",
+          "C-03",
+          "C-04",
+          "C-05"
+        ],
+        "citations": [
+          "C-01",
+          "C-04",
+          "ev-pdf-repair-estimate-date",
+          "ev-form-incident-date",
+          "ev-form-declared-amount",
+          "ev-pdf-repair-estimate-amount",
+          "ev-form-description",
+          "ev-image-damage-left-side"
+        ],
+        "citation_errors": [],
+        "decision_ok": true,
+        "route_ok": true,
+        "risk_ok": true,
+        "citations_ok": true,
+        "amount_ok": true,
+        "retrieval_recall": 1.0,
+        "error_states": [
+          "needs_human_review"
+        ],
+        "rejected_outputs": 0,
+        "explanation": "Contradictions between the declaration and the evidence (estimate_predates_incident, amount_inflated_major, severity_mismatch) require a fraud review. These are risk indicators, not proof of fraud; no conclusion is drawn on coverage until the review is complete.",
+        "latency_ms_mean": 2.703,
+        "llm_usage": {}
+      },
+      {
+        "claim_id": "CLM-SYN-004",
+        "perturbation": "",
+        "expected_decision": "not_covered",
+        "decision": "not_covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "expected_fraud_risk": "low",
+        "fraud_risk": "low",
+        "fraud_score": 0.15,
+        "expected_amount": null,
+        "eligible_amount": null,
+        "required_citations": [
+          "C-02"
+        ],
+        "clause_citations": [
+          "C-02"
+        ],
+        "retrieved_clauses": [
+          "C-02",
+          "C-03",
+          "C-04",
+          "C-05"
+        ],
+        "citations": [
+          "ev-form-incident-type",
+          "ev-policy-coverage",
+          "C-02"
+        ],
+        "citation_errors": [],
+        "decision_ok": true,
+        "route_ok": true,
+        "risk_ok": true,
+        "citations_ok": true,
+        "amount_ok": true,
+        "retrieval_recall": 1.0,
+        "error_states": [],
+        "rejected_outputs": 0,
+        "explanation": "The declared event (mechanical_failure) is excluded by clause C-02. Policy cover: third_party_liability.",
+        "latency_ms_mean": 1.972,
+        "llm_usage": {}
+      }
+    ]
+  },
+  "holdout": {
+    "metrics": {
+      "n_claims": 15,
+      "decision_accuracy": 1.0,
+      "route_accuracy": 1.0,
+      "fraud_risk_band_accuracy": 1.0,
+      "required_citation_recall": 1.0,
+      "eligible_amount_exact_match": 1.0,
+      "fully_correct_rate": 1.0,
+      "human_review_rate": 0.6,
+      "automatic_rate": 0.4,
+      "decisions_with_invalid_citation": 0,
+      "citations_total": 63,
+      "citation_existence_rate": 1.0,
+      "contract_retrieval_recall": 1.0,
+      "rejected_outputs": 0,
+      "route_confusion_matrix": {
+        "automatic": {
+          "automatic": 6,
+          "human_review": 0,
+          "fraud_review": 0
+        },
+        "human_review": {
+          "automatic": 0,
+          "human_review": 6,
+          "fraud_review": 0
+        },
+        "fraud_review": {
+          "automatic": 0,
+          "human_review": 0,
+          "fraud_review": 3
+        }
+      },
+      "route_precision_recall": {
+        "automatic": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 6
+        },
+        "human_review": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 6
+        },
+        "fraud_review": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 3
+        }
+      },
+      "fraud_review_binary": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "fraud_scores": {
+        "CLM-H-001": 0.0,
+        "CLM-H-002": 0.0,
+        "CLM-H-003": 0.0,
+        "CLM-H-004": 0.0,
+        "CLM-H-005": 0.0,
+        "CLM-H-006": 0.0,
+        "CLM-H-007": 0.0,
+        "CLM-H-008": 0.35,
+        "CLM-H-009": 0.0,
+        "CLM-H-010": 0.0,
+        "CLM-H-011": 0.0,
+        "CLM-H-012": 0.15,
+        "CLM-H-013": 0.1,
+        "CLM-H-014": 0.55,
+        "CLM-H-015": 0.4
+      },
+      "fraud_thresholds": {
+        "medium": 0.25,
+        "high": 0.5
+      },
+      "latency_ms": {
+        "mean": 3.496,
+        "p95": 12.77,
+        "max": 145.97,
+        "runs": 300
+      },
+      "stage_failure_rate": {
+        "intake": 0.2,
+        "form_agent": 0.0,
+        "image_agent": 0.071,
+        "document_agent": 0.071,
+        "policy_agent": 0.071,
+        "contract_retrieval": 0.0,
+        "consistency_fraud": 0.0,
+        "store_validation": 0.0,
+        "arbiter": 0.0,
+        "letter": 0.0
+      },
+      "llm_cost_usd_per_claim": 0.0
+    },
+    "rows": [
+      {
+        "claim_id": "CLM-H-001",
+        "perturbation": "clean rear collision",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "expected_fraud_risk": "low",
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "expected_amount": 2000,
+        "eligible_amount": 2000.0,
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "retrieved_clauses": [
+          "C-01",
+          "C-03",
+          "C-04",
+          "C-05"
+        ],
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "ev-policy-coverage",
+          "ev-image-damage-rear",
+          "ev-pdf-estimate-rear-amount",
+          "ev-policy-deductible",
+          "C-01",
+          "C-05"
+        ],
+        "citation_errors": [],
+        "decision_ok": true,
+        "route_ok": true,
+        "risk_ok": true,
+        "citations_ok": true,
+        "amount_ok": true,
+        "retrieval_recall": 1.0,
+        "error_states": [],
+        "rejected_outputs": 0,
+        "explanation": "Collision covered under clause C-01. The eligible amount is the repair estimate of 2400 EUR minus the 400 EUR deductible (clause C-05): 2000 EUR.",
+        "latency_ms_mean": 2.352,
+        "llm_usage": {}
+      },
+      {
+        "claim_id": "CLM-H-002",
+        "perturbation": "real PDF + raster image, 6% amount gap",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "expected_fraud_risk": "low",
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "expected_amount": 920.5,
+        "eligible_amount": 920.5,
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "retrieved_clauses": [
+          "C-01",
+          "C-03",
+          "C-04",
+          "C-05"
+        ],
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "ev-policy-coverage",
+          "ev-image-damage-front",
+          "ev-pdf-estimate-front-amount",
+          "ev-policy-deductible",
+          "C-01",
+          "C-05"
+        ],
+        "citation_errors": [],
+        "decision_ok": true,
+        "route_ok": true,
+        "risk_ok": true,
+        "citations_ok": true,
+        "amount_ok": true,
+        "retrieval_recall": 1.0,
+        "error_states": [],
+        "rejected_outputs": 0,
+        "explanation": "Collision covered under clause C-01. The eligible amount is the repair estimate of 1320.5 EUR minus the 400 EUR deductible (clause C-05): 920.5 EUR.",
+        "latency_ms_mean": 19.872,
+        "llm_usage": {}
+      },
+      {
+        "claim_id": "CLM-H-003",
+        "perturbation": "incident before policy start",
+        "expected_decision": "not_covered",
+        "decision": "not_covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "expected_fraud_risk": "low",
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "expected_amount": null,
+        "eligible_amount": null,
+        "required_citations": [
+          "C-01"
+        ],
+        "clause_citations": [
+          "C-01"
+        ],
+        "retrieved_clauses": [
+          "C-01",
+          "C-03",
+          "C-04",
+          "C-05"
+        ],
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "C-01"
+        ],
+        "citation_errors": [],
+        "decision_ok": true,
+        "route_ok": true,
+        "risk_ok": true,
+        "citations_ok": true,
+        "amount_ok": true,
+        "retrieval_recall": 1.0,
+        "error_states": [],
+        "rejected_outputs": 0,
+        "explanation": "The incident occurred outside the policy's effective period; clause C-01 requires the incident to occur between the effective dates.",
+        "latency_ms_mean": 2.34,
+        "llm_usage": {}
+      },
+      {
+        "claim_id": "CLM-H-004",
+        "perturbation": "corrupt image file",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "expected_fraud_risk": "unknown",
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "expected_amount": null,
+        "eligible_amount": null,
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_citations": [
+          "C-03"
+        ],
+        "retrieved_clauses": [
+          "C-01",
+          "C-03",
+          "C-04",
+          "C-05"
+        ],
+        "citations": [
+          "C-03",
+          "ev-form-attachments",
+          "ev-image-photo-corrupt-unusable"
+        ],
+        "citation_errors": [],
+        "decision_ok": true,
+        "route_ok": true,
+        "risk_ok": true,
+        "citations_ok": true,
+        "amount_ok": true,
+        "retrieval_recall": 1.0,
+        "error_states": [
+          "low_quality",
+          "needs_human_review"
+        ],
+        "rejected_outputs": 0,
+        "explanation": "Required evidence is missing or unusable. Missing evidence does not indicate fraud; a handler must obtain it before a decision.",
+        "latency_ms_mean": 4.475,
+        "llm_usage": {}
+      },
+      {
+        "claim_id": "CLM-H-005",
+        "perturbation": "unsupported attachment type",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "expected_fraud_risk": "unknown",
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "expected_amount": null,
+        "eligible_amount": null,
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_citations": [
+          "C-03"
+        ],
+        "retrieved_clauses": [
+          "C-01",
+          "C-03",
+          "C-04",
+          "C-05"
+        ],
+        "citations": [
+          "C-03",
+          "ev-form-attachments",
+          "ev-image-damage-rear"
+        ],
+        "citation_errors": [],
+        "decision_ok": true,
+        "route_ok": true,
+        "risk_ok": true,
+        "citations_ok": true,
+        "amount_ok": true,
+        "retrieval_recall": 1.0,
+        "error_states": [
+          "needs_human_review"
+        ],
+        "rejected_outputs": 0,
+        "explanation": "Required evidence is missing or unusable. Missing evidence does not indicate fraud; a handler must obtain it before a decision.",
+        "latency_ms_mean": 2.352,
+        "llm_usage": {}
+      },
+      {
+        "claim_id": "CLM-H-006",
+        "perturbation": "missing incident date",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "expected_fraud_risk": "unknown",
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "expected_amount": null,
+        "eligible_amount": null,
+        "required_citations": [],
+        "clause_citations": [],
+        "retrieved_clauses": [
+          "C-03"
+        ],
+        "citations": [
+          "ev-form-intake-validation"
+        ],
+        "citation_errors": [],
+        "decision_ok": true,
+        "route_ok": true,
+        "risk_ok": true,
+        "citations_ok": true,
+        "amount_ok": true,
+        "retrieval_recall": null,
+        "error_states": [
+          "invalid_input",
+          "needs_human_review"
+        ],
+        "rejected_outputs": 0,
+        "explanation": "The claim file is incomplete or invalid; it is sent to a handler. Missing incident date.",
+        "latency_ms_mean": 0.412,
+        "llm_usage": {}
+      },
+      {
+        "claim_id": "CLM-H-007",
+        "perturbation": "unknown policy id",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "expected_fraud_risk": "low",
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "expected_amount": null,
+        "eligible_amount": null,
+        "required_citations": [],
+        "clause_citations": [],
+        "retrieved_clauses": [
+          "C-01",
+          "C-03",
+          "C-04",
+          "C-05"
+        ],
+        "citations": [
+          "ev-form-intake-validation"
+        ],
+        "citation_errors": [],
+        "decision_ok": true,
+        "route_ok": true,
+        "risk_ok": true,
+        "citations_ok": true,
+        "amount_ok": true,
+        "retrieval_recall": null,
+        "error_states": [
+          "invalid_input",
+          "needs_human_review"
+        ],
+        "rejected_outputs": 0,
+        "explanation": "The policy referenced by the claim was not found; coverage cannot be assessed.",
+        "latency_ms_mean": 2.041,
+        "llm_usage": {}
+      },
+      {
+        "claim_id": "CLM-H-008",
+        "perturbation": "image zone contradicts declaration",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "fraud_review",
+        "route": "fraud_review",
+        "expected_fraud_risk": "medium",
+        "fraud_risk": "medium",
+        "fraud_score": 0.35,
+        "expected_amount": null,
+        "eligible_amount": null,
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ],
+        "clause_citations": [
+          "C-01",
+          "C-04"
+        ],
+        "retrieved_clauses": [
+          "C-01",
+          "C-03",
+          "C-04",
+          "C-05"
+        ],
+        "citations": [
+          "C-01",
+          "C-04",
+          "ev-form-description",
+          "ev-image-damage-left-side"
+        ],
+        "citation_errors": [],
+        "decision_ok": true,
+        "route_ok": true,
+        "risk_ok": true,
+        "citations_ok": true,
+        "amount_ok": true,
+        "retrieval_recall": 1.0,
+        "error_states": [
+          "needs_human_review"
+        ],
+        "rejected_outputs": 0,
+        "explanation": "Contradictions between the declaration and the evidence (zone_contradiction_image) require a fraud review. These are risk indicators, not proof of fraud; no conclusion is drawn on coverage until the review is complete.",
+        "latency_ms_mean": 2.434,
+        "llm_usage": {}
+      },
+      {
+        "claim_id": "CLM-H-009",
+        "perturbation": "glass cover with no contract clause",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "expected_fraud_risk": "low",
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "expected_amount": null,
+        "eligible_amount": null,
+        "required_citations": [],
+        "clause_citations": [],
+        "retrieved_clauses": [
+          "C-03",
+          "C-04",
+          "C-05"
+        ],
+        "citations": [
+          "ev-policy-coverage"
+        ],
+        "citation_errors": [],
+        "decision_ok": true,
+        "route_ok": true,
+        "risk_ok": true,
+        "citations_ok": true,
+        "amount_ok": true,
+        "retrieval_recall": null,
+        "error_states": [
+          "needs_human_review"
+        ],
+        "rejected_outputs": 0,
+        "explanation": "The policy lists 'glass', but no contract clause defining this cover was found.",
+        "latency_ms_mean": 1.673,
+        "llm_usage": {}
+      },
+      {
+        "claim_id": "CLM-H-010",
+        "perturbation": "collision on liability-only policy",
+        "expected_decision": "not_covered",
+        "decision": "not_covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "expected_fraud_risk": "low",
+        "fraud_risk": "low",
+        "fraud_score": 0.0,
+        "expected_amount": null,
+        "eligible_amount": null,
+        "required_citations": [
+          "C-01"
+        ],
+        "clause_citations": [
+          "C-01"
+        ],
+        "retrieved_clauses": [
+          "C-01",
+          "C-03",
+          "C-04",
+          "C-05"
+        ],
+        "citations": [
+          "ev-form-incident-type",
+          "ev-policy-coverage",
+          "C-01"
+        ],
+        "citation_errors": [],
+        "decision_ok": true,
+        "route_ok": true,
+        "risk_ok": true,
+        "citations_ok": true,
+        "amount_ok": true,
+        "retrieval_recall": 1.0,
+        "error_states": [],
+        "rejected_outputs": 0,
+        "explanation": "A collision claim requires the 'collision_damage' cover defined in clause C-01; this policy only includes: third_party_liability.",
+        "latency_ms_mean": 2.211,
+        "llm_usage": {}
+      },
+      {
+        "claim_id": "CLM-H-011",
+        "perturbation": "scanned PDF without text layer",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "expected_fraud_risk": "unknown",
+        "fraud_risk": "unknown",
+        "fraud_score": 0.0,
+        "expected_amount": null,
+        "eligible_amount": null,
+        "required_citations": [
+          "C-03"
+        ],
+        "clause_citations": [
+          "C-03"
+        ],
+        "retrieved_clauses": [
+          "C-01",
+          "C-03",
+          "C-04",
+          "C-05"
+        ],
+        "citations": [
+          "C-03",
+          "ev-form-attachments",
+          "ev-pdf-estimate-scanned-unusable",
+          "ev-image-damage-left-side"
+        ],
+        "citation_errors": [],
+        "decision_ok": true,
+        "route_ok": true,
+        "risk_ok": true,
+        "citations_ok": true,
+        "amount_ok": true,
+        "retrieval_recall": 1.0,
+        "error_states": [
+          "low_quality",
+          "needs_human_review"
+        ],
+        "rejected_outputs": 0,
+        "explanation": "Required evidence is missing or unusable. Missing evidence does not indicate fraud; a handler must obtain it before a decision.",
+        "latency_ms_mean": 2.824,
+        "llm_usage": {}
+      },
+      {
+        "claim_id": "CLM-H-012",
+        "perturbation": "8% amount gap + recent policy (false-positive trap)",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "expected_fraud_risk": "low",
+        "fraud_risk": "low",
+        "fraud_score": 0.15,
+        "expected_amount": 2000,
+        "eligible_amount": 2000.0,
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "retrieved_clauses": [
+          "C-01",
+          "C-03",
+          "C-04",
+          "C-05"
+        ],
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "ev-policy-coverage",
+          "ev-image-damage-rear",
+          "ev-pdf-estimate-rear-amount",
+          "ev-policy-deductible",
+          "C-01",
+          "C-05"
+        ],
+        "citation_errors": [],
+        "decision_ok": true,
+        "route_ok": true,
+        "risk_ok": true,
+        "citations_ok": true,
+        "amount_ok": true,
+        "retrieval_recall": 1.0,
+        "error_states": [],
+        "rejected_outputs": 0,
+        "explanation": "Collision covered under clause C-01. The eligible amount is the repair estimate of 2400 EUR minus the 400 EUR deductible (clause C-05): 2000 EUR.",
+        "latency_ms_mean": 2.288,
+        "llm_usage": {}
+      },
+      {
+        "claim_id": "CLM-H-013",
+        "perturbation": "hedging word only (false-positive trap)",
+        "expected_decision": "covered",
+        "decision": "covered",
+        "expected_route": "automatic",
+        "route": "automatic",
+        "expected_fraud_risk": "low",
+        "fraud_risk": "low",
+        "fraud_score": 0.1,
+        "expected_amount": 2000,
+        "eligible_amount": 2000.0,
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "clause_citations": [
+          "C-01",
+          "C-05"
+        ],
+        "retrieved_clauses": [
+          "C-01",
+          "C-03",
+          "C-04",
+          "C-05"
+        ],
+        "citations": [
+          "ev-form-incident-date",
+          "ev-policy-period",
+          "ev-policy-coverage",
+          "ev-image-damage-rear",
+          "ev-pdf-estimate-rear-amount",
+          "ev-policy-deductible",
+          "C-01",
+          "C-05"
+        ],
+        "citation_errors": [],
+        "decision_ok": true,
+        "route_ok": true,
+        "risk_ok": true,
+        "citations_ok": true,
+        "amount_ok": true,
+        "retrieval_recall": 1.0,
+        "error_states": [],
+        "rejected_outputs": 0,
+        "explanation": "Collision covered under clause C-01. The eligible amount is the repair estimate of 2400 EUR minus the 400 EUR deductible (clause C-05): 2000 EUR.",
+        "latency_ms_mean": 2.334,
+        "llm_usage": {}
+      },
+      {
+        "claim_id": "CLM-H-014",
+        "perturbation": "estimate dated before incident",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "fraud_review",
+        "route": "fraud_review",
+        "expected_fraud_risk": "high",
+        "fraud_risk": "high",
+        "fraud_score": 0.55,
+        "expected_amount": null,
+        "eligible_amount": null,
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ],
+        "clause_citations": [
+          "C-01",
+          "C-04"
+        ],
+        "retrieved_clauses": [
+          "C-01",
+          "C-03",
+          "C-04",
+          "C-05"
+        ],
+        "citations": [
+          "C-01",
+          "C-04",
+          "ev-pdf-estimate-rear-early-date",
+          "ev-form-incident-date"
+        ],
+        "citation_errors": [],
+        "decision_ok": true,
+        "route_ok": true,
+        "risk_ok": true,
+        "citations_ok": true,
+        "amount_ok": true,
+        "retrieval_recall": 1.0,
+        "error_states": [
+          "needs_human_review"
+        ],
+        "rejected_outputs": 0,
+        "explanation": "Contradictions between the declaration and the evidence (estimate_predates_incident) require a fraud review. These are risk indicators, not proof of fraud; no conclusion is drawn on coverage until the review is complete.",
+        "latency_ms_mean": 2.309,
+        "llm_usage": {}
+      },
+      {
+        "claim_id": "CLM-H-015",
+        "perturbation": "declared before incident date",
+        "expected_decision": "undetermined",
+        "decision": "undetermined",
+        "expected_route": "fraud_review",
+        "route": "fraud_review",
+        "expected_fraud_risk": "medium",
+        "fraud_risk": "medium",
+        "fraud_score": 0.4,
+        "expected_amount": null,
+        "eligible_amount": null,
+        "required_citations": [
+          "C-01",
+          "C-04"
+        ],
+        "clause_citations": [
+          "C-01",
+          "C-04"
+        ],
+        "retrieved_clauses": [
+          "C-01",
+          "C-03",
+          "C-04",
+          "C-05"
+        ],
+        "citations": [
+          "C-01",
+          "C-04",
+          "ev-form-declared-at",
+          "ev-form-incident-date"
+        ],
+        "citation_errors": [],
+        "decision_ok": true,
+        "route_ok": true,
+        "risk_ok": true,
+        "citations_ok": true,
+        "amount_ok": true,
+        "retrieval_recall": 1.0,
+        "error_states": [
+          "needs_human_review"
+        ],
+        "rejected_outputs": 0,
+        "explanation": "Contradictions between the declaration and the evidence (declared_before_incident) require a fraud review. These are risk indicators, not proof of fraud; no conclusion is drawn on coverage until the review is complete.",
+        "latency_ms_mean": 2.517,
+        "llm_usage": {}
+      }
+    ]
+  },
+  "sample_claim_extraction": {
+    "fields": {
+      "incident_date": {
+        "expected": "2026-11-17",
+        "got": "2026-11-17",
+        "match": true
+      },
+      "estimate_amount_eur": {
+        "expected": 1850,
+        "got": 1850.0,
+        "match": true
+      },
+      "left_side_severity": {
+        "expected": "moderate",
+        "got": "moderate",
+        "match": true
+      },
+      "left_side_damage_present": {
+        "expected": true,
+        "got": true,
+        "match": true
+      },
+      "front_bumper_severity": {
+        "expected": "none",
+        "got": "none",
+        "match": true
+      },
+      "rear_view_severity": {
+        "expected": "none",
+        "got": "none",
+        "match": true
+      },
+      "coverage_collision": {
+        "expected": true,
+        "got": true,
+        "match": true
+      },
+      "fraud_score_low": {
+        "expected": true,
+        "got": true,
+        "match": true
+      },
+      "consistency_status": {
+        "expected": "consistent",
+        "got": "consistent",
+        "match": true
+      }
+    },
+    "exact_match_rate": 1.0,
+    "decision": {
+      "claim_id": "CLM-DEMO-001",
+      "decision": "undetermined",
+      "route": "human_review",
+      "fraud_score": 0.0,
+      "fraud_risk": "low",
+      "fraud_signals": [],
+      "eligible_amount_eur": null,
+      "citations": [
+        "ev-policy-period"
+      ],
+      "confidence": 0.7,
+      "needs_human_review": true,
+      "error_states": [
+        "needs_human_review"
+      ],
+      "explanation": "The policy does not state its effective period; a handler must confirm it.",
+      "reasoning": [
+        "The policy period is not stated; the incident date cannot be checked."
+      ]
+    }
+  },
+  "weight_sensitivity": [
+    {
+      "weight_scale": 0.6,
+      "route_accuracy": 1.0,
+      "fraud_band_accuracy": 0.842
+    },
+    {
+      "weight_scale": 0.8,
+      "route_accuracy": 1.0,
+      "fraud_band_accuracy": 0.947
+    },
+    {
+      "weight_scale": 1.0,
+      "route_accuracy": 1.0,
+      "fraud_band_accuracy": 1.0
+    },
+    {
+      "weight_scale": 1.2,
+      "route_accuracy": 1.0,
+      "fraud_band_accuracy": 1.0
+    },
+    {
+      "weight_scale": 1.4,
+      "route_accuracy": 1.0,
+      "fraud_band_accuracy": 0.947
+    }
+  ]
+}
