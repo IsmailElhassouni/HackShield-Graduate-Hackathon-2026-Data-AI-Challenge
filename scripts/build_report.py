@@ -97,10 +97,10 @@ def main() -> None:
           Spacer(1, 4), P(f"HackShield Graduate Hackathon E2 · Data &amp; AI challenge · report generated {date.today().isoformat()}",
                           ParagraphStyle("st2", parent=SMALL, alignment=TA_CENTER)), Spacer(1, 1 * cm)]
     s.append(table([["Team name (as registered)", "jnon"],
-                    ["Branch", "jnon"],
+                    ["Branch", "BRANCH_jnon"],
                     ["Repository (fork)", "github.com/IsmailElhassouni/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge"],
-                    ["Member 1", "Mahfoud El Mehdi"],
-                    ["Member 2", "Ismail Elhassouni"]], [5 * cm, 11 * cm], header=False, font=9))
+                    ["Member 1", "Mahfoud El Mehdi · mehdimahfoud321@gmail.com"],
+                    ["Member 2", "Ismail Elhassouni · ismailelhassouni999@gmail.com"]], [5 * cm, 11 * cm], header=False, font=9))
     s += [Spacer(1, 0.8 * cm), P("<b>Summary.</b> VeriClaim takes an automobile claim file and produces a decision: covered, "
           "not covered, or sent to a human or fraud reviewer. It comes with an explainable fraud-risk score and a citation for "
           "every claim in the decision. Three kinds of input are analysed: the claim form, damage images and repair-estimate "
