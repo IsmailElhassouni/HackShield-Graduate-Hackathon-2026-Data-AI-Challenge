@@ -1,6 +1,6 @@
 # VeriClaim defence: spoken script and demo run-sheet
 
-Script for the 12-slide deck (`deck.json`, live at https://claude.ai/artifact/RbcE3AGm6pd27YDizzYFHZ).
+Script for the 12-slide deck `VeriClaim_Defence.pptx`.
 The hackathon allows 5 to 8 minutes. This plan takes **7 min 30 s**, leaving 30 s of slack before the 8-minute limit.
 
 Every figure below was checked on 2026-12-09 against `results/metrics.json`, a fresh `pytest` run (41 passed) and a run of the four reference cases on this Windows laptop.

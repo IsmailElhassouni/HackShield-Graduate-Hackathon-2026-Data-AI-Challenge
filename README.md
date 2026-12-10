@@ -31,6 +31,8 @@ pip install -r requirements.txt
 
 ## Run
 
+On Linux or macOS, `make check` installs everything into `.venv`, runs the tests, then runs the four cases. `make help` lists all targets (`run`, `demo`, `evaluate`, `portal`, `report`, ...). The equivalent commands:
+
 ```powershell
 # The four synthetic cases, with full traces in results/runs/
 python -m vericlaim run
